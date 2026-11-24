@@ -15,10 +15,11 @@ import { SearchService } from '../../services/search.service';
 import { AuthService } from '../../services/auth.service';
 import { AppSettingsService } from '../../services/app.settings.service';
 
-import { TranslatePipe } from '../../i18n/translate-pipe';
-
 import { getCssVariableValue, getHeightById, getElementPositionFrom } from '../../utils/css-helper';
+import { isRestrictedEndpoint, buildEndpointFilters } from '../../utils/endpoint-helper';
 import { blurActiveElementInside } from '../../utils/dom-helper';
+
+import { TranslatePipe } from '../../i18n/translate-pipe';
 
 import type { ApiResponseArrayInterface } from '../../interfaces/api-response';
 import type { PostInterface } from '../../interfaces/post';
@@ -108,7 +109,7 @@ export class PostsList implements OnInit {
 
   /**
    * Process query parameters from the route and handle validation, setting selected values, and fetching posts list.
-   * If the parameters are invalid or access is restricted, navigate to the "bad-gateway" page.
+   * If the parameters are invalid or access is restricted, navigate to the "not-found" page.
    */
   private processQueryParams(): void {
     this.route.queryParams.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
@@ -120,8 +121,7 @@ export class PostsList implements OnInit {
         return;
       }
 
-      const restrictedEndpoints = ['USER_POSTS', 'FAVORITE_POSTS'];
-      if (parsed.endPoint && restrictedEndpoints.includes(parsed.endPoint) && this.currentUserId === null) {
+      if (isRestrictedEndpoint(parsed.endPoint) && this.currentUserId === null) {
         console.warn('Invalid access attempt to restricted endpoint without authentication');
         this.router.navigate(['/not-found']);
         return;
@@ -382,67 +382,48 @@ export class PostsList implements OnInit {
     if (splitSearchData?.text) params = params.set('filter[title]', splitSearchData.text);
     if (splitSearchData?.tags) params = params.set('filter[tags.name]', `eq:[${splitSearchData.tags.join(',')}]`);
 
-    const options = { params };
+    const url = ApiEndpointEnums[parsed.endPoint as keyof typeof ApiEndpointEnums] + '?' + params.toString();
 
-    const url = ApiEndpointEnums[parsed.endPoint as keyof typeof ApiEndpointEnums] + '?' + options.params.toString();
-
-    this.apiService.get<ApiResponseArrayInterface<PostInterface>>(url).subscribe({
-      next: (response) => {
-        this.postsList = response.data.data;
-        this.paginationInfo = response.data as PaginationInfoInterface<PostInterface>;
-        this.searchService.dataLoaded(true);
-        this.isLoading = false;
-      },
-      error: () => {
-        console.warn('Error fetching posts list from API');
-        this.router.navigate(['/bad-gateway']);
-      },
-    });
-  }
-
-  /**
-   * Single source of truth for the endpoint specific filter rules, shared by the HttpParams and query-string variants.
-   *
-   * @param parsed
-   * @returns
-   */
-  private getEndpointSpecificFilters(parsed: PostListParamsInterface): Record<string, string> {
-    const filters: Record<string, string> = {};
-
-    if (parsed.endPoint === 'POSTS') {
-      filters['filter[status]'] = 'eq:published';
-    } else if (parsed.endPoint === 'USER_POSTS') {
-      if (parsed.status) filters['filter[status]'] = `eq:${parsed.status}`;
-      if (this.currentUserId !== null) filters['filter[user_id]'] = `eq:${this.currentUserId}`;
-    }
-
-    return filters;
+    this.apiService
+      .get<ApiResponseArrayInterface<PostInterface>>(url)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (response) => {
+          this.postsList = response.data.data;
+          this.paginationInfo = response.data as PaginationInfoInterface<PostInterface>;
+          this.searchService.dataLoaded(true);
+          this.isLoading = false;
+        },
+        error: () => {
+          console.warn('Error fetching posts list from API');
+          this.router.navigate(['/bad-gateway']);
+        },
+      });
   }
 
   /**
    * Append endpoint specific filters to the query parameters based on the selected endpoint and other parameters.
    *
-   * @param params
-   * @param parsed
-   * @returns
+   * @param params The current HttpParams object to which filters will be appended.
+   * @param parsed The parsed query parameters containing the selected endpoint and other relevant information.
+   * @returns The updated HttpParams object with the endpoint specific filters appended.
    */
   private appendEndpointSpecificParams(params: HttpParams, parsed: PostListParamsInterface): HttpParams {
-    const filters = this.getEndpointSpecificFilters(parsed);
-    const updatedParams = Object.entries(filters).reduce((accParams, [key, value]) => accParams.set(key, value), params);
-
-    return updatedParams;
+    const filters = buildEndpointFilters(parsed.endPoint, this.currentUserId, parsed.status);
+    return Object.entries(filters).reduce((accParams, [key, value]) => accParams.set(key, value), params);
   }
 
   /**
-   * Returns common filter query string based on endpoint
+   * Returns the query string for the endpoint specific filters.
+   *
+   * @param parsed The parsed query parameters containing the selected endpoint and other relevant information.
+   * @returns The query string representing the endpoint specific filters.
    */
   private getEndpointSpecificFilterQuery(parsed: PostListParamsInterface): string {
-    const filters = this.getEndpointSpecificFilters(parsed);
-    const filterQuery = Object.entries(filters)
+    const filters = buildEndpointFilters(parsed.endPoint, this.currentUserId, parsed.status);
+    return Object.entries(filters)
       .map(([key, value]) => `&${key}=${value}`)
       .join('');
-
-    return filterQuery;
   }
 
   /**
@@ -508,7 +489,7 @@ export class PostsList implements OnInit {
    * @param dropdowns Array of dropdowns to validate
    */
   private validateDropdownParams(parsed: PostListParamsInterface): void {
-    // This is only for your TypeScript compiler :)
+    // Already ensured by areParamsValid(); this check only narrows the type for TypeScript
     if (!parsed.endPoint) return;
 
     const dropdowns = [{ key: 'selectedEntityValue', params: this.entityValueParams, endPoint: parsed.endPoint, selected: parsed.selectedEntityValue }];
@@ -519,45 +500,40 @@ export class PostsList implements OnInit {
 
     const requests = dropdowns.map((dropdown) => this.availableValuesService.getAvailableValues(dropdown.params, dropdown.endPoint).pipe(take(1)));
 
-    forkJoin(requests).subscribe({
-      next: (results) => {
-        let fallbackTriggered = false;
+    forkJoin(requests)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (results) => {
+          let fallbackTriggered = false;
 
-        results.forEach((availableValues, dropdownIndex) => {
-          /**
-           * If a fallback has already been triggered, skip further checks.
-           * Other checks will be made on the next initialization after the page reload.
-           */
-          if (fallbackTriggered) return;
+          results.forEach((availableValues, dropdownIndex) => {
+            /**
+             * If a fallback has already been triggered, skip further checks.
+             * Other checks will be made on the next initialization after the page reload.
+             */
+            if (fallbackTriggered) return;
 
-          const dropdown = dropdowns[dropdownIndex];
-          const dropdownValues = availableValues.map((value) => value.name);
-          if ((dropdown.selected && !dropdownValues.includes(dropdown.selected)) || dropdown.selected === null) {
-            fallbackTriggered = true;
-            if (dropdown.key === 'selectedEntityValue') {
+            const dropdown = dropdowns[dropdownIndex];
+            const dropdownValues = availableValues.map((value) => value.name);
+            if ((dropdown.selected && !dropdownValues.includes(dropdown.selected)) || dropdown.selected === null) {
+              fallbackTriggered = true;
+              const fallbackValue = dropdown.key === 'selectedEntityValue' ? dropdownValues[0] : null;
               this.router.navigate([], {
-                queryParams: { [dropdown.key]: dropdownValues[0] },
-                queryParamsHandling: 'merge',
-                replaceUrl: true,
-              });
-            } else {
-              this.router.navigate([], {
-                queryParams: { [dropdown.key]: null },
+                queryParams: { [dropdown.key]: fallbackValue },
                 queryParamsHandling: 'merge',
                 replaceUrl: true,
               });
             }
-          }
-        });
+          });
 
-        if (!fallbackTriggered) {
-          this.getPostsList(parsed);
-        }
-      },
-      error: () => {
-        console.warn('Error fetching available values for dropdown validation');
-        this.router.navigate(['/bad-gateway']);
-      },
-    });
+          if (!fallbackTriggered) {
+            this.getPostsList(parsed);
+          }
+        },
+        error: () => {
+          console.warn('Error fetching available values for dropdown validation');
+          this.router.navigate(['/bad-gateway']);
+        },
+      });
   }
 }
