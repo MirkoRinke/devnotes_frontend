@@ -10,6 +10,8 @@ import { AuthService } from '../../services/auth.service';
 import { AppSettingsService } from '../../services/app.settings.service';
 import { TranslationService } from '../../i18n/translation.service';
 
+import { isRestrictedEndpoint, buildEndpointFilters } from '../../utils/endpoint-helper';
+
 import type { PostTypesInterface } from '../../interfaces/post-types.ts';
 import type { ApiResponseArrayInterface } from '../../interfaces/api-response';
 import type { PostTypesParamsInterface } from '../../interfaces/post-types-params';
@@ -39,7 +41,6 @@ export class PostTypesSelection implements OnInit, OnDestroy {
   public postTypes: PostTypesInterface[] = [];
   public filteredPostTypes: PostTypesInterface[] = [];
 
-  private totalCount: number = 0;
   private allTypesOption: PostTypesInterface[] = [];
 
   private currentUserId: number | null = null;
@@ -62,6 +63,7 @@ export class PostTypesSelection implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.currentUserId = this.authService.getCurrentUserId();
     this.processQueryParams();
+    this.searchValueInput();
   }
 
   ngOnDestroy(): void {
@@ -71,7 +73,7 @@ export class PostTypesSelection implements OnInit, OnDestroy {
 
   /**
    * Process query parameters from the route and handle validation, setting selected values, and fetching post types.
-   * If the parameters are invalid or access is restricted, navigate to the "bad-gateway" page.
+   * If the parameters are invalid or access is restricted, navigate to the "not-found" page.
    */
   private processQueryParams(): void {
     this.route.queryParams.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
@@ -82,8 +84,7 @@ export class PostTypesSelection implements OnInit, OnDestroy {
         return;
       }
 
-      const restrictedEndpoints = ['USER_POSTS', 'FAVORITE_POSTS'];
-      if (parsed.endPoint && restrictedEndpoints.includes(parsed.endPoint) && this.currentUserId === null) {
+      if (isRestrictedEndpoint(parsed.endPoint) && this.currentUserId === null) {
         console.warn('Invalid access attempt to restricted endpoint without authentication');
         this.router.navigate(['/not-found']);
         return;
@@ -91,7 +92,6 @@ export class PostTypesSelection implements OnInit, OnDestroy {
 
       this.setSelectedValues(parsed);
       this.getPostTypesForEntity(parsed);
-      this.searchValueInput();
 
       this.searchService.cageIcon('tiles');
       this.searchService.enableSearch(true);
@@ -181,68 +181,65 @@ export class PostTypesSelection implements OnInit, OnDestroy {
 
     params = this.appendEndpointSpecificParams(params, parsed);
 
-    const options = { params };
+    const url = ApiEndpointEnums[parsed.endPoint as keyof typeof ApiEndpointEnums] + '?' + params.toString();
 
-    const url = ApiEndpointEnums[parsed.endPoint as keyof typeof ApiEndpointEnums] + '?' + options.params.toString();
+    this.apiService
+      .get<ApiResponseArrayInterface<PostTypesInterface>>(url)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (response) => {
+          this.postTypes = this.sortAvailablePostTypes(response.data.data);
 
-    this.apiService.get<ApiResponseArrayInterface<PostTypesInterface>>(url).subscribe({
-      next: (response) => {
-        this.postTypes = this.sortAvailablePostTypes(response.data.data);
+          this.allTypesOption = this.createAllTypesOption();
+          this.filteredPostTypes = [...this.allTypesOption, ...this.postTypes];
 
-        this.allTypesOption = this.createAllTypesOption();
-        this.filteredPostTypes = [...this.allTypesOption, ...this.postTypes];
+          this.searchService.dataLoaded(true);
 
-        this.searchService.dataLoaded(true);
-
-        this.isLoading = false;
-      },
-      error: () => {
-        this.router.navigate(['/bad-gateway']);
-      },
-    });
+          this.isLoading = false;
+        },
+        error: () => {
+          this.router.navigate(['/bad-gateway']);
+        },
+      });
   }
 
   /**
-   * Append endpoint specific filters to the query parameters based on the selected endpoint and other parameters.
+   * Append endpoint specific filters to the query parameters based on the selected endpoint and current user.
    *
-   * @param params
-   * @param parsed
-   * @returns
+   * @param params The current HttpParams object to which filters will be appended.
+   * @param parsed The parsed query parameters containing the selected endpoint and other relevant information.
+   * @returns The updated HttpParams object with the endpoint specific filters appended.
    */
   private appendEndpointSpecificParams(params: HttpParams, parsed: PostTypesParamsInterface): HttpParams {
-    if (parsed.endPoint === 'POSTS') {
-      return params.set('filter[status]', 'eq:published');
-    }
+    const filters = buildEndpointFilters(parsed.endPoint, this.currentUserId);
 
-    if (parsed.endPoint === 'USER_POSTS' && this.currentUserId !== null) {
-      return params.set('filter[user_id]', `eq:${this.currentUserId}`);
-    }
-
-    return params;
+    return Object.entries(filters).reduce((accParams, [key, value]) => accParams.set(key, value), params);
   }
 
   /**
    * Sort available post types alphabetically
    *
-   * @param postTypes
-   * @returns
+   * @param postTypes The post types to sort.
+   * @returns A new array with the post types sorted by name.
    */
   private sortAvailablePostTypes(postTypes: PostTypesInterface[]): PostTypesInterface[] {
-    return postTypes.sort((a, b) => a.name.localeCompare(b.name));
+    return [...postTypes].sort((a, b) => a.name.localeCompare(b.name));
   }
 
   /**
    * Create an option for "all_types" with the total count of all post types
    *
-   * @returns
+   * @returns An array containing the single "all_types" option.
    */
   private createAllTypesOption(): PostTypesInterface[] {
-    this.totalCount = this.calculateTotalCount();
-    return [{ name: 'all_types', total_counts: this.totalCount, entity: 'post_type' }];
+    const totalCount = this.calculateTotalCount();
+    return [{ name: 'all_types', total_counts: totalCount, entity: 'post_type' }];
   }
 
   /**
    * Calculates the total count of all post types to be displayed in the "all_types" option
+   *
+   * @returns The sum of the counts of all post types.
    */
   private calculateTotalCount(): number {
     return this.postTypes.reduce((sum, current) => sum + current.total_counts, 0);
@@ -251,8 +248,8 @@ export class PostTypesSelection implements OnInit, OnDestroy {
   /**
    * Get the query parameter value for the given name, returning null if the name is "all_types" or undefined.
    *
-   * @param name
-   * @returns
+   * @param name The name of the post type.
+   * @returns The name as query parameter value, or null if no filter should be applied.
    */
   public getQueryParam(name: string | undefined): string | null {
     if (!name || name === 'all_types') {
