@@ -1,5 +1,13 @@
 @if (post) {
-  <div class="version-dropdown">
+  <div
+    class="version-dropdown"
+    appClickOutsideDirective
+    [clickOutsideEnabled]="showDropdownValues"
+    (clickOutside)="togglePostVersionDropdown()"
+    appEscapeCloseDirective
+    [appEscapeCloseEnabled]="showDropdownValues"
+    (escapePressed)="togglePostVersionDropdown()"
+  >
     <button
       class="version-display"
       [class.active]="postVersionsValues.length > 1"
@@ -30,11 +38,13 @@
         [class.animated-out]="!showDropdownAnimation"
         (animationend)="onAnimationEnd($event)"
         role="listbox"
+        appAutoFocusDirective
       >
         @for (postVersionsValue of postVersionsValues; track $index) {
           @if (postVersionsValue.label !== (post.updated_at | localDate)) {
             <button
               class="value"
+              appAutoFocusTarget
               (click)="selectPostVersion(postVersionsValue.value); togglePostVersionDropdown()"
             >
               {{ postVersionsValue.label }}

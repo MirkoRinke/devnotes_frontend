@@ -3,13 +3,17 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 import type { PostInterface } from '../../../../interfaces/post';
 
 import { LocalDatePipe } from '../../../../pipes/local-date-pipe';
-import { DateFormatterService } from '../../../../services/date.formatter.service';
 
+import { ClickOutsideDirective } from '../../../../directives/click-outside.directive';
+import { EscapeCloseDirective } from '../../../../directives/escape-close.directive';
+import { AutoFocusDirective } from '../../../../directives/auto-focus.directive';
+
+import { DateFormatterService } from '../../../../services/date.formatter.service';
 import { SvgIconsService } from '../../../../services/svg.icons.service';
 
 @Component({
   selector: 'app-post-version-dropdown',
-  imports: [LocalDatePipe],
+  imports: [LocalDatePipe, ClickOutsideDirective, EscapeCloseDirective, AutoFocusDirective],
   templateUrl: './post-version-dropdown.html',
   styleUrl: './post-version-dropdown.scss',
 })
@@ -18,17 +22,17 @@ export class PostVersionDropdown {
 
   @Output() versionSelected = new EventEmitter<number>();
 
-  showDropdownValues = false;
-  showDropdownAnimation = false;
+  public showDropdownValues = false;
+  public showDropdownAnimation = false;
 
-  postVersionsValues: Array<{ label: string; value: number }> = [];
+  public postVersionsValues: Array<{ label: string; value: number }> = [];
 
   constructor(
-    private dateFormatterService: DateFormatterService,
-    public svgIconsService: SvgIconsService,
+    private readonly dateFormatterService: DateFormatterService,
+    public readonly svgIconsService: SvgIconsService,
   ) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     if (this.post) {
       this.createPostVersionsValues(this.post);
     }
@@ -37,7 +41,7 @@ export class PostVersionDropdown {
   /**
    * Toggle post version dropdown
    */
-  togglePostVersionDropdown() {
+  public togglePostVersionDropdown(): void {
     if (this.postVersionsValues.length <= 1) {
       return;
     }
@@ -55,7 +59,7 @@ export class PostVersionDropdown {
    *
    * @param event
    */
-  onAnimationEnd(event: AnimationEvent) {
+  public onAnimationEnd(event: AnimationEvent): void {
     if (event.animationName.endsWith('animated-out')) {
       this.showDropdownValues = false;
     }
@@ -64,7 +68,7 @@ export class PostVersionDropdown {
   /**
    * Create post versions values for selector
    */
-  createPostVersionsValues(post: PostInterface) {
+  private createPostVersionsValues(post: PostInterface): void {
     this.postVersionsValues = [{ label: this.dateFormatterService.toLocaleString(post.updated_at), value: -1 }];
     if (post.history && post.history.length > 0) {
       post.history.forEach((version, index) => {
@@ -78,7 +82,7 @@ export class PostVersionDropdown {
    * Select post version
    * @param value
    */
-  selectPostVersion(value: number) {
+  public selectPostVersion(value: number): void {
     this.versionSelected.emit(value);
     this.showDropdownAnimation = false;
   }

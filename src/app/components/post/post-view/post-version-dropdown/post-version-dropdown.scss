@@ -2,50 +2,32 @@
 @use '../../../../../var' as var;
 @use '../../../../../mixins' as *;
 
+:host {
+  --history-icon-fill-color: var(--font-primary-color-50);
+}
+
 .version-dropdown {
   position: relative;
 
   .version-display {
     @include button-preset();
-    @include font-settings(16);
-    color: var(--font-primary-color-100);
-
-    @include display-flex(center);
-    gap: px-to-rem(12);
-
-    cursor: pointer;
+    @include display-flex($align: center, $gap: px-to-rem(12));
+    @include font-settings($font-size: 16, $color: var(--font-primary-color-100));
 
     &:not(.active) {
       cursor: default;
     }
 
-    &:hover {
-      &.active {
-        .history-icon {
-          &::ng-deep .history {
-            fill: var(--font-primary-color-100);
-          }
-        }
-      }
+    &:hover .active {
+      --history-icon-fill-color: var(--font-primary-color-100);
     }
 
     .history-icon {
       display: inline-block;
-      width: px-to-rem(20);
       height: px-to-rem(20);
+      width: px-to-rem(20);
 
-      &.open {
-        &::ng-deep .history {
-          fill: var(--font-primary-color-100);
-        }
-      }
-
-      &::ng-deep .history {
-        width: 100%;
-        height: 100%;
-        fill: var(--font-primary-color-50);
-        transition: fill var.$transition-duration-medium ease-in-out;
-      }
+      @include svg-icon($icon-class: '.history', $height: 100%, $width: 100%, $fill-color: var(--history-icon-fill-color), $open-fill-color: var(--font-primary-color-100));
     }
 
     @include chevron-icon();
@@ -57,12 +39,15 @@
 
   .values {
     border-top: 2px solid var(--font-primary-color-50);
-    width: max-content;
+    top: calc(100% + px-to-rem(10));
 
     max-height: px-to-rem(300);
     overflow: auto;
 
-    scrollbar-width: thin;
-    scrollbar-color: var(--page-secondary-color-100) transparent;
+    @include custom-scrollbar();
+
+    .value {
+      padding-left: px-to-rem(30);
+    }
   }
 }
