@@ -5,43 +5,48 @@
 .post {
   position: relative;
 
-  @include display-flex($direction: column);
-  gap: px-to-rem(25);
+  @include display-flex($direction: column, $gap: px-to-rem(25));
 
   background-color: var(--page-primary-color-100);
   border-radius: px-to-rem(15);
   padding: px-to-rem(25) px-to-rem(50);
 
   .header {
-    @include display-flex($direction: column);
-    gap: px-to-rem(25);
+    @include display-flex($direction: column, $gap: px-to-rem(25));
 
     .system-bar {
-      @include display-flex(center, space-between);
-
       position: relative;
+
+      @include display-flex($align: center, $justify: space-between);
       border-bottom: 2px solid var(--font-primary-color-50);
       padding-bottom: px-to-rem(10);
 
       .left-section {
-        @include display-flex(center);
-        gap: px-to-rem(10);
-
-        .entitye,
-        .post-type,
-        .category {
-          &::first-letter {
-            text-transform: uppercase;
-          }
-        }
-        .separator {
-          color: var(--font-primary-color-50);
-        }
+        @include display-flex($align: center, $gap: px-to-rem(10));
       }
     }
 
     .info-bar {
-      @include display-flex(center, space-between);
+      @include display-flex($align: center, $justify: space-between);
+    }
+
+    .post-meta-info {
+      @include display-flex($align: center, $gap: px-to-rem(10));
+      flex-wrap: wrap;
+
+      .entitye,
+      .post-type,
+      .category {
+        &::first-letter {
+          text-transform: uppercase;
+        }
+
+        @include font-settings($font-size: 14, $font-weight: 500, $color: var(--font-primary-color-100));
+        @include golden-ratio-padding(14);
+
+        border-radius: px-to-rem(10);
+        background-color: var(--page-secondary-color-100);
+      }
     }
   }
 
@@ -49,13 +54,11 @@
     @include display-flex($direction: column);
 
     .title-wrapper {
-      @include display-flex(center);
-      gap: px-to-rem(10);
+      @include display-flex($align: center, $gap: px-to-rem(10));
 
       .title {
-        @include font-settings(16, 700);
+        @include font-settings($font-size: 16, $font-weight: 700, $color: var(--font-primary-color-100));
         @include singleline-ellipsis();
-        color: var(--font-primary-color-100);
         width: fit-content;
       }
 
@@ -78,27 +81,23 @@
   }
 
   .footer {
-    @include display-flex($direction: column);
-    gap: px-to-rem(25);
+    @include display-flex($direction: column, $gap: px-to-rem(25));
 
     .footer-meta {
-      @include display-flex(start, space-between);
-      gap: px-to-rem(25);
+      @include display-flex($align: start, $justify: space-between, $gap: px-to-rem(25));
     }
 
     .footer-sub {
-      @include display-flex(start, space-between);
-      gap: px-to-rem(25);
+      @include display-flex($align: start, $justify: space-between, $gap: px-to-rem(25));
 
       .tags-reminder {
-        @include display-flex(center);
-        gap: px-to-rem(20);
+        @include display-flex($align: center, $gap: px-to-rem(20));
         flex-wrap: wrap;
 
         .no-tags {
           @include button-preset();
           @include golden-ratio-padding(14);
-          @include font-settings(14, 500);
+          @include font-settings($font-size: 14, $font-weight: 500);
 
           color: var(--font-primary-color-100);
           border-radius: px-to-rem(10);
@@ -119,12 +118,11 @@
       }
 
       .post-status-info {
-        @include display-flex(center);
-        gap: px-to-rem(10);
+        @include display-flex($align: center, $gap: px-to-rem(10));
         flex-shrink: 0;
 
         .icon-container {
-          @include display-flex(center);
+          @include display-flex($align: center);
 
           width: 25px;
           height: 25px;

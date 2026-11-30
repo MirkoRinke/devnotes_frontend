@@ -6,24 +6,6 @@
           [post]="currentPost"
           (versionSelected)="onSelect($event)"
         ></app-post-version-dropdown>
-
-        @if (selectedEntityValue || currentPost.post_type || currentPost.category) {
-          <span class="separator">|</span>
-        }
-
-        @if (selectedEntityValue) {
-          <span class="entitye">{{ selectedEntityValue }}</span>
-          <span class="separator">|</span>
-        }
-
-        @if (currentPost.post_type) {
-          <span class="post-type">{{ currentPost.post_type }}</span>
-          <span class="separator">|</span>
-        }
-
-        @if (currentPost.category) {
-          <span class="category">{{ currentPost.category }}</span>
-        }
       </div>
 
       <div class="right-section">
@@ -51,6 +33,20 @@
       }
 
       <app-post-engagement [post]="currentPost"></app-post-engagement>
+    </div>
+
+    <div class="post-meta-info">
+      @if (selectedEntityValue) {
+        <span class="entitye">{{ selectedEntityValue }}</span>
+      }
+
+      @if (currentPost.post_type) {
+        <span class="post-type">{{ currentPost.post_type }}</span>
+      }
+
+      @if (currentPost.category) {
+        <span class="category">{{ currentPost.category }}</span>
+      }
     </div>
   </header>
 
