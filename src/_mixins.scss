@@ -30,6 +30,11 @@
   }
 }
 
+@mixin custom-scrollbar($width: thin, $color: var(--page-secondary-color-100), $sub-color: transparent) {
+  scrollbar-width: $width;
+  scrollbar-color: $color $sub-color;
+}
+
 @mixin svg-icon($icon-class, $height: 24px, $width: 24px, $min-size: 48px, $fill-color: null, $hover-fill-color: null, $active-fill-color: null, $open-fill-color: null) {
   @include display-flex($justify: center, $align: center);
 
@@ -50,6 +55,7 @@
     }
 
     @if $fill-color != null {
+      transition: fill var.$transition-duration-medium ease-in-out;
       fill: $fill-color;
     }
 
