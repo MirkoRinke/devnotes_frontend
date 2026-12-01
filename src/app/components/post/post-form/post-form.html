@@ -2,93 +2,17 @@
 
 @if (postForm !== null && (mode === 'create' || mode === 'edit') && currentUser !== null) {
   <article
-    class="post"
+    class="post-form"
     [formGroup]="postForm"
   >
     <header class="header">
       <div class="system-bar">
         <div class="left-section">
-          <time class="currentDate"> {{ currentDate | localDate }}</time>
+          <time class="currentDate-desktop"> {{ currentDate | localDate }}</time>
 
-          <span class="separator">|</span>
-
-          <div class="post-type-section">
-            <app-badge
-              class="badge"
-              [messages]="postForm.get('post_type')?.invalid ? messages['post_type'] : null"
-              [caret]="'left'"
-              [animationDelay]="(getErrorIndex('post_type') ?? 0) * badgeAnimationDelay"
-            ></app-badge>
-
-            <app-query-params-dropdown
-              class="post-from-dropdown"
-              [mode]="'Component'"
-              [features]="{ showCount: false, enableSearch: false, enableAllOption: false, translateValues: false }"
-              [display]="{
-                label: 'postTypes',
-                key: null,
-                currentValue: getCurrentValue('post_type', ''),
-                emptyStateLabel: 'Auswählen',
-                translatePath: translatePath + 'postTypes' + '.',
-              }"
-              [endPoint]="'POST_ALLOWED_VALUES'"
-              [params]="getAllowedValuesParams('post_type')"
-              (selectionChange)="patchDropdownValues($event, 'post_type')"
-            ></app-query-params-dropdown>
-          </div>
-
-          <span class="separator">|</span>
-
-          <div class="post-category-section">
-            <app-badge
-              class="badge"
-              [messages]="postForm.get('category')?.invalid ? messages['category'] : null"
-              [caret]="'left'"
-              [animationDelay]="(getErrorIndex('category') ?? 0) * badgeAnimationDelay"
-            ></app-badge>
-
-            <app-query-params-dropdown
-              class="post-from-dropdown"
-              [mode]="'Component'"
-              [features]="{ showCount: false, enableSearch: true, enableAllOption: false, translateValues: false }"
-              [display]="{
-                label: 'category',
-                key: null,
-                currentValue: getCurrentValue('category', ''),
-                emptyStateLabel: 'Auswählen',
-                translatePath: translatePath + 'category' + '.',
-              }"
-              [endPoint]="'POST_ALLOWED_VALUES'"
-              [params]="getAllowedValuesParams('category')"
-              (selectionChange)="patchDropdownValues($event, 'category')"
-            ></app-query-params-dropdown>
-          </div>
-
-          <span class="separator">|</span>
-
-          <div class="post-syntax-section">
-            <app-badge
-              class="badge"
-              [messages]="getSyntaxHighlightingBadgeMessage() ? messages['syntax_highlighting'] : null"
-              [caret]="'left'"
-              [animationDelay]="(getErrorIndex('syntax_highlighting') ?? 0) * badgeAnimationDelay"
-            ></app-badge>
-
-            <app-query-params-dropdown
-              class="post-from-dropdown"
-              [mode]="'Component'"
-              [features]="{ showCount: false, enableSearch: true, enableAllOption: false, translateValues: false }"
-              [display]="{
-                label: 'syntax',
-                key: 'entityValue',
-                currentValue: getCurrentValue('syntax_highlighting', ''),
-                emptyStateLabel: 'Auswählen',
-                translatePath: translatePath + 'syntax' + '.',
-              }"
-              [endPoint]="'POST_ALLOWED_VALUES'"
-              [params]="['?filter[type]=language&select=count:name']"
-              (selectionChange)="patchDropdownValues($event, 'syntax_highlighting')"
-            ></app-query-params-dropdown>
+          <div class="currentDate-mobile-wrapper">
+            <time class="currentDate-mobile-date">{{ currentDate | localDate: 'date' }}</time>
+            <time class="currentDate-mobile-time">{{ currentDate | localDate: 'time' }}</time>
           </div>
         </div>
 
@@ -102,7 +26,7 @@
             ></app-badge>
 
             <app-query-params-dropdown
-              class="right-aligned post-from-dropdown"
+              class="right-aligned column-direction post-from-dropdown"
               [mode]="'Component'"
               [features]="{ showCount: false, enableSearch: false, enableAllOption: false, translateValues: false }"
               [display]="{
@@ -110,7 +34,7 @@
                 key: null,
                 currentValue: getCurrentValue('status', ''),
                 emptyStateLabel: 'Auswählen',
-                translatePath: translatePath + 'status' + '.',
+                translatePath: translatePath,
               }"
               [endPoint]="'POST_ALLOWED_VALUES'"
               [params]="getAllowedValuesParams('status')"
@@ -130,6 +54,82 @@
           [post]="mode === 'edit' ? post : null"
           [isViewMode]="false"
         ></app-post-engagement>
+      </div>
+      <div class="post-meta-info">
+        <div class="post-type-section">
+          <app-badge
+            class="badge"
+            [messages]="postForm.get('post_type')?.invalid ? messages['post_type'] : null"
+            [caret]="'left'"
+            [animationDelay]="(getErrorIndex('post_type') ?? 0) * badgeAnimationDelay"
+          ></app-badge>
+
+          <app-query-params-dropdown
+            class="post-from-dropdown"
+            [mode]="'Component'"
+            [features]="{ showCount: false, enableSearch: false, enableAllOption: false, translateValues: false }"
+            [display]="{
+              label: 'postTypes',
+              key: null,
+              currentValue: getCurrentValue('post_type', ''),
+              emptyStateLabel: 'Auswählen',
+              translatePath: translatePath,
+            }"
+            [endPoint]="'POST_ALLOWED_VALUES'"
+            [params]="getAllowedValuesParams('post_type')"
+            (selectionChange)="patchDropdownValues($event, 'post_type')"
+          ></app-query-params-dropdown>
+        </div>
+
+        <div class="post-category-section">
+          <app-badge
+            class="badge"
+            [messages]="postForm.get('category')?.invalid ? messages['category'] : null"
+            [caret]="'left'"
+            [animationDelay]="(getErrorIndex('category') ?? 0) * badgeAnimationDelay"
+          ></app-badge>
+
+          <app-query-params-dropdown
+            class="post-from-dropdown"
+            [mode]="'Component'"
+            [features]="{ showCount: false, enableSearch: true, enableAllOption: false, translateValues: false }"
+            [display]="{
+              label: 'category',
+              key: null,
+              currentValue: getCurrentValue('category', ''),
+              emptyStateLabel: 'Auswählen',
+              translatePath: translatePath,
+            }"
+            [endPoint]="'POST_ALLOWED_VALUES'"
+            [params]="getAllowedValuesParams('category')"
+            (selectionChange)="patchDropdownValues($event, 'category')"
+          ></app-query-params-dropdown>
+        </div>
+
+        <div class="post-syntax-section">
+          <app-badge
+            class="badge"
+            [messages]="getSyntaxHighlightingBadgeMessage() ? messages['syntax_highlighting'] : null"
+            [caret]="'left'"
+            [animationDelay]="(getErrorIndex('syntax_highlighting') ?? 0) * badgeAnimationDelay"
+          ></app-badge>
+
+          <app-query-params-dropdown
+            class="post-from-dropdown"
+            [mode]="'Component'"
+            [features]="{ showCount: false, enableSearch: true, enableAllOption: false, translateValues: false }"
+            [display]="{
+              label: 'syntax',
+              key: 'entityValue',
+              currentValue: getCurrentValue('syntax_highlighting', ''),
+              emptyStateLabel: 'Auswählen',
+              translatePath: translatePath,
+            }"
+            [endPoint]="'POST_ALLOWED_VALUES'"
+            [params]="['?filter[type]=language&select=count:name']"
+            (selectionChange)="patchDropdownValues($event, 'syntax_highlighting')"
+          ></app-query-params-dropdown>
+        </div>
       </div>
     </header>
 

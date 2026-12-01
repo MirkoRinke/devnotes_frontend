@@ -2,59 +2,87 @@
 @use '../../../../var' as var;
 @use '../../../../mixins' as *;
 
-.post {
+.post-form {
   position: relative;
 
-  @include display-flex($direction: column);
-  gap: px-to-rem(25);
+  @include display-flex($direction: column, $gap: px-to-rem(25));
 
   background-color: var(--page-primary-color-100);
   border-radius: px-to-rem(15);
   padding: px-to-rem(25) px-to-rem(50);
 
+  @media (max-width: var.$breakpoint-sm) {
+    padding: px-to-rem(10) px-to-rem(20);
+  }
+
   .header {
-    @include display-flex($direction: column);
-    gap: px-to-rem(25);
+    @include display-flex($direction: column, $gap: px-to-rem(25));
 
     .system-bar {
-      @include display-flex(center, space-between);
+      @include display-flex($align: center, $justify: space-between);
 
       position: relative;
       border-bottom: 2px solid var(--font-primary-color-50);
-      padding-bottom: px-to-rem(10);
 
       .left-section {
-        @include display-flex(center);
-        gap: px-to-rem(10);
+        @include display-flex($align: center, $gap: px-to-rem(10));
 
-        .separator {
-          color: var(--font-primary-color-50);
+        .currentDate-desktop {
+          @include display-flex($align: center);
+          @include font-settings($font-size: 16, $color: var(--font-primary-color-100));
+          padding-right: px-to-rem(10);
+          height: px-to-rem(40);
+
+          @media (max-width: var.$breakpoint-sm) {
+            display: none;
+          }
         }
 
-        .post-type-section {
-          @include absolute-child($class: '.badge', $bottom: 100%);
-        }
+        .currentDate-mobile-wrapper {
+          display: none;
 
-        .post-category-section {
-          @include absolute-child($class: '.badge', $bottom: 100%);
-        }
+          @media (max-width: var.$breakpoint-sm) {
+            @include display-flex($align: flex-start, $direction: column, $gap: px-to-rem(5));
+          }
 
-        .post-syntax-section {
-          @include absolute-child($class: '.badge', $bottom: 100%);
+          .currentDate-mobile-date,
+          .currentDate-mobile-time {
+            @include font-settings($font-size: 16, $color: var(--font-primary-color-100));
+            padding-left: px-to-rem(12);
+          }
         }
       }
 
       .right-section {
-        @include display-flex(center);
+        @include display-flex($align: center);
 
         .post-status-section {
           @include absolute-child($class: '.badge', $bottom: 100%, $right: 0);
+          height: px-to-rem(40);
+
+          @media (max-width: var.$breakpoint-sm) {
+            height: px-to-rem(60);
+          }
         }
       }
     }
 
     .info-bar {
-      @include display-flex(center, space-between);
+      @include display-flex($align: center, $justify: space-between);
+    }
+
+    .post-meta-info {
+      @include display-flex($align: center, $gap: px-to-rem(25));
+      margin-top: px-to-rem(25);
+      flex-wrap: wrap;
+
+      .post-type-section,
+      .post-category-section,
+      .post-syntax-section {
+        @include absolute-child($class: '.badge', $bottom: 100%);
+        border-bottom: 2px solid var(--font-primary-color-50);
+        height: px-to-rem(40);
+      }
     }
   }
 
@@ -62,8 +90,7 @@
     @include display-flex($direction: column);
 
     .title-wrapper {
-      @include display-flex(center);
-      gap: px-to-rem(10);
+      @include display-flex($align: center, $gap: px-to-rem(10));
 
       .title-input {
         @include font-settings(16, 700);
@@ -106,25 +133,22 @@
   }
 
   .footer {
-    @include display-flex($direction: column);
-    gap: px-to-rem(25);
+    @include display-flex($direction: column, $gap: px-to-rem(25));
 
     .footer-meta {
-      @include display-flex(start, space-between);
-      gap: px-to-rem(25);
+      @include display-flex($align: start, $justify: space-between, $gap: px-to-rem(25));
       min-height: px-to-rem(35);
 
       .tech-stack-section,
       .media-links-section {
-        @include display-flex(center);
-        gap: px-to-rem(15);
+        @include display-flex($align: center, $gap: px-to-rem(15));
 
         @include absolute-child($class: '.badge', $bottom: 100%, $left: 0);
 
         .add-tech-stack-button,
         .add-media-links-button {
           @include button-preset();
-          @include display-flex(center);
+          @include display-flex($align: center);
 
           &:hover {
             cursor: pointer;
@@ -187,17 +211,17 @@
     }
 
     .footer-sub {
-      @include display-flex(center, space-between);
+      @include display-flex($align: center, $justify: space-between);
       gap: px-to-rem(50);
       min-height: px-to-rem(35);
 
       .tags-section {
-        @include display-flex(center);
+        @include display-flex($align: center);
         gap: px-to-rem(15);
 
         .add-tags-button {
           @include button-preset();
-          @include display-flex(center);
+          @include display-flex($align: center);
 
           align-self: start;
 
@@ -240,15 +264,13 @@
       }
 
       .action-buttons {
-        @include display-flex(center);
-        gap: px-to-rem(15);
+        @include display-flex($align: center, $gap: px-to-rem(15));
 
         .reset-button,
         .cancel-button,
         .save-button {
           @include button-preset();
-          @include display-flex(center);
-          gap: px-to-rem(10);
+          @include display-flex($align: center, $gap: px-to-rem(10));
           color: var(--font-primary-color-100);
           cursor: pointer;
 
