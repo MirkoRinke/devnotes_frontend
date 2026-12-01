@@ -419,6 +419,13 @@ export const CONTENT_UI_DE: ContentUI = {
     report: 'Melden',
     ariaLabel: {},
   },
+  PostForm: {
+    status: 'Status',
+    postTypes: 'Typen',
+    category: 'Kategorie',
+    syntax: 'Syntax',
+    ariaLabel: {},
+  },
 
   /* Page section */
 

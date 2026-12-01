@@ -41,6 +41,7 @@ import { ReportButtonMessagesInterface } from './components/report-button.interf
 import { MvpPillMessagesInterface } from './components/mvp-pill.interface';
 import { ContentUserBadgeMessagesInterface } from './components/content-user-badge';
 import { ContentUserMenuMessagesInterface } from './components/content-user-menu.interface';
+import { PostFormMessagesInterface } from './components/post-form';
 
 import { NetworkMessagesInterface } from './pages/network.interface';
 import { CommunityMessagesInterface } from './pages/community.interface';
@@ -89,6 +90,7 @@ export interface ContentUI extends Pages {
   MvpPill: MvpPillMessagesInterface;
   ContentUserBadge: ContentUserBadgeMessagesInterface;
   ContentUserMenu: ContentUserMenuMessagesInterface;
+  PostForm: PostFormMessagesInterface;
 }
 
 export interface Pages {
