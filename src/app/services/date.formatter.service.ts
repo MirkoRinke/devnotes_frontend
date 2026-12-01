@@ -4,18 +4,46 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class DateFormatterService {
+  private readonly dateOptions: Intl.DateTimeFormatOptions = {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  };
+
+  private readonly timeOptions: Intl.DateTimeFormatOptions = {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  };
+
+  private readonly dateTimeOptions: Intl.DateTimeFormatOptions = {
+    ...this.dateOptions,
+    ...this.timeOptions,
+  };
+
+  /**
+   * Parses a date string or Date object into a Date instance.
+   *
+   * @param value
+   * @returns
+   */
+  private parseDate(value: string | Date | undefined): Date | null {
+    if (!value) {
+      return null;
+    }
+
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? null : date;
+  }
+
   /**
    * Converts a date string or Date object to a locale string.
    *
    * @param dateString
    * @returns
    */
-  toLocaleString(dateString: string | Date | undefined) {
-    if (!dateString) {
-      return '';
-    }
-    const date = new Date(dateString);
-    return date.toLocaleString();
+  toLocaleString(dateString: string | Date | undefined): string {
+    return this.parseDate(dateString)?.toLocaleString(undefined, this.dateTimeOptions) ?? '';
   }
 
   /**
@@ -24,12 +52,8 @@ export class DateFormatterService {
    * @param dateString
    * @returns
    */
-  toLocaleDateString(dateString: string | Date | undefined) {
-    if (!dateString) {
-      return '';
-    }
-    const date = new Date(dateString);
-    return date.toLocaleDateString();
+  toLocaleDateString(dateString: string | Date | undefined): string {
+    return this.parseDate(dateString)?.toLocaleDateString(undefined, this.dateOptions) ?? '';
   }
 
   /**
@@ -38,11 +62,7 @@ export class DateFormatterService {
    * @param dateString
    * @returns
    */
-  toLocaleTimeString(dateString: string | Date | undefined) {
-    if (!dateString) {
-      return '';
-    }
-    const date = new Date(dateString);
-    return date.toLocaleTimeString();
+  toLocaleTimeString(dateString: string | Date | undefined): string {
+    return this.parseDate(dateString)?.toLocaleTimeString(undefined, this.timeOptions) ?? '';
   }
 }
