@@ -4,15 +4,15 @@
 
 :host {
   --history-icon-fill-color: var(--font-primary-color-50);
+  height: 100%;
+  width: 100%;
+  position: relative;
 }
 
 .version-dropdown {
-  position: relative;
-
   .version-display {
     @include button-preset();
     @include display-flex($align: center, $gap: px-to-rem(12));
-    @include font-settings($font-size: 16, $color: var(--font-primary-color-100));
 
     &:not(.active) {
       cursor: default;
@@ -28,26 +28,57 @@
       width: px-to-rem(20);
 
       @include svg-icon($icon-class: '.history', $height: 100%, $width: 100%, $fill-color: var(--history-icon-fill-color), $open-fill-color: var(--font-primary-color-100));
+
+      @media (max-width: var.$breakpoint-sm) {
+        display: none;
+      }
+    }
+
+    .updated-at-desktop {
+      @include font-settings($font-size: 16, $color: var(--font-primary-color-100));
+      padding-right: px-to-rem(10);
+
+      @media (max-width: var.$breakpoint-sm) {
+        display: none;
+      }
+    }
+
+    .updated-at-mobile-wrapper {
+      display: none;
+
+      @media (max-width: var.$breakpoint-sm) {
+        @include display-flex($align: flex-start, $direction: column);
+      }
+
+      .updated-at-mobile-date,
+      .updated-at-mobile-time {
+        @include font-settings($font-size: 16, $color: var(--font-primary-color-100));
+        padding-left: px-to-rem(12);
+      }
     }
 
     @include chevron-icon();
   }
 
-  @include dropdown-values($orientation: left);
+  @include dropdown-values($orientation: left, $width: max-content, $max-width: max-content);
 
   @include value-list-item($height: unset, $width: 100%);
 
   .values {
     border-top: 2px solid var(--font-primary-color-50);
-    top: calc(100% + px-to-rem(10));
-
     max-height: px-to-rem(300);
     overflow: auto;
 
     @include custom-scrollbar();
 
     .value {
+      @include font-settings($font-size: 16, $color: var(--font-primary-color-100));
       padding-left: px-to-rem(30);
+
+      @media (max-width: var.$breakpoint-sm) {
+        padding: px-to-rem(10);
+        text-align: left;
+      }
     }
   }
 }

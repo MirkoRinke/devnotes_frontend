@@ -7,13 +7,14 @@ import { LocalDatePipe } from '../../../../pipes/local-date-pipe';
 import { ClickOutsideDirective } from '../../../../directives/click-outside.directive';
 import { EscapeCloseDirective } from '../../../../directives/escape-close.directive';
 import { AutoFocusDirective } from '../../../../directives/auto-focus.directive';
+import { RovingFocusDirective } from '../../../../directives/roving-focus.directive';
 
 import { DateFormatterService } from '../../../../services/date.formatter.service';
 import { SvgIconsService } from '../../../../services/svg.icons.service';
 
 @Component({
   selector: 'app-post-version-dropdown',
-  imports: [LocalDatePipe, ClickOutsideDirective, EscapeCloseDirective, AutoFocusDirective],
+  imports: [LocalDatePipe, ClickOutsideDirective, EscapeCloseDirective, AutoFocusDirective, RovingFocusDirective],
   templateUrl: './post-version-dropdown.html',
   styleUrl: './post-version-dropdown.scss',
 })

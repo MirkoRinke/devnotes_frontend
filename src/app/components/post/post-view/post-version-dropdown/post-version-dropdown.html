@@ -7,6 +7,8 @@
     appEscapeCloseDirective
     [appEscapeCloseEnabled]="showDropdownValues"
     (escapePressed)="togglePostVersionDropdown()"
+    appRovingFocusDirective
+    role="listbox"
   >
     <button
       class="version-display"
@@ -20,7 +22,12 @@
         [innerHTML]="svgIconsService.returnIcon('history')"
       ></span>
 
-      <time class="updated_at">{{ post.updated_at | localDate }}</time>
+      <time class="updated-at-desktop">{{ post.updated_at | localDate }}</time>
+
+      <div class="updated-at-mobile-wrapper">
+        <time class="updated-at-mobile-date">{{ post.updated_at | localDate: 'date' }}</time>
+        <time class="updated-at-mobile-time">{{ post.updated_at | localDate: 'time' }}</time>
+      </div>
 
       <span
         class="chevron-icon"
@@ -44,6 +51,7 @@
           @if (postVersionsValue.label !== (post.updated_at | localDate)) {
             <button
               class="value"
+              role="option"
               appAutoFocusTarget
               (click)="selectPostVersion(postVersionsValue.value); togglePostVersionDropdown()"
             >
