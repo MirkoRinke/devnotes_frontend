@@ -24,16 +24,19 @@
         aria-haspopup="listbox"
       >
         <span class="label">{{ parentTranslatePath + display.label | translate }}:</span>
-        <span class="selected-value">
-          {{ selectedLabel ? (features.translateValues ? (parentTranslatePath + selectedLabel | translate) : selectedLabel) : (translatePath + 'all' | translate) }}
-        </span>
-        <span
-          class="chevron-icon"
-          [class.active]="filteredValues.length > 0"
-          [innerHTML]="svgIconsService.returnIcon('chevron')"
-          [class.open]="showDropdownValues"
-          aria-hidden="true"
-        ></span>
+
+        <div class="selected-value-container">
+          <span class="selected-value">
+            {{ selectedLabel ? (features.translateValues ? (parentTranslatePath + selectedLabel | translate) : selectedLabel) : (translatePath + 'all' | translate) }}
+          </span>
+          <span
+            class="chevron-icon"
+            [class.active]="filteredValues.length > 0"
+            [innerHTML]="svgIconsService.returnIcon('chevron')"
+            [class.open]="showDropdownValues"
+            aria-hidden="true"
+          ></span>
+        </div>
       </button>
     </div>
 
