@@ -2,25 +2,31 @@
 @use '../../../../../var' as var;
 @use '../../../../../mixins' as *;
 
+:host {
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
+
 :host(.absolute-top-right) {
   .post-settings-dropdown {
-    position: relative;
+    @include display-flex($align: center);
+    height: 100%;
+
+    @media (max-width: var.$breakpoint-sm) {
+      align-items: start;
+    }
 
     .label {
       @include button-preset();
-      @include font-settings(16);
-      color: var(--font-primary-color-100);
-
-      @include display-flex(center, center, row);
-      gap: px-to-rem(10);
-
-      cursor: pointer;
+      @include display-flex($align: center, $justify: end, $direction: row, $gap: px-to-rem(10));
+      @include font-settings($font-size: 16, $color: var(--font-primary-color-100));
 
       @include chevron-icon();
     }
 
-    @include dropdown-values($orientation: right);
-    @include value-list-item($height: unset, $width: 100%);
+    @include dropdown-values($orientation: right, $width: max-content, $max-width: max-content);
+    @include value-list-item($height: unset, $width: 100%, $justify-content: end);
 
     .values {
       border-top: 2px solid var(--font-primary-color-50);

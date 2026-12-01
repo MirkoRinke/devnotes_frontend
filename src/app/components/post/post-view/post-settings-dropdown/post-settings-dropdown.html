@@ -1,4 +1,14 @@
-<div class="post-settings-dropdown">
+<div
+  class="post-settings-dropdown"
+  appClickOutsideDirective
+  [clickOutsideEnabled]="isPostSettingsDropdownOpen"
+  (clickOutside)="toggleSettingsDropdown()"
+  appEscapeCloseDirective
+  [appEscapeCloseEnabled]="isPostSettingsDropdownOpen"
+  (escapePressed)="toggleSettingsDropdown()"
+  appRovingFocusDirective
+  role="listbox"
+>
   <button
     class="label"
     type="button"
@@ -19,11 +29,14 @@
       [class.animated-in]="isPostSettingsDropdownAnimating"
       [class.animated-out]="!isPostSettingsDropdownAnimating"
       (animationend)="onAnimationEnd($event)"
+      appAutoFocusDirective
     >
       <button
         class="value"
         type="button"
+        role="option"
         (click)="switchMode('edit')"
+        appAutoFocusTarget
       >
         Edit
       </button>
@@ -31,6 +44,7 @@
       <button
         class="value"
         type="button"
+        role="option"
         (click)="onDeletePost(); closeSettingsDropdown()"
       >
         Delete
@@ -39,6 +53,7 @@
       <button
         class="value"
         type="button"
+        role="option"
         [routerLink]="['/post-create']"
       >
         Erstellen
