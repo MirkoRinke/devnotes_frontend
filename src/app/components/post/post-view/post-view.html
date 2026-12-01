@@ -3,6 +3,7 @@
     <div class="system-bar">
       <div class="left-section">
         <app-post-version-dropdown
+          class="current-version"
           [post]="currentPost"
           (versionSelected)="onSelect($event)"
         ></app-post-version-dropdown>
@@ -11,7 +12,7 @@
       <div class="right-section">
         @if (isOwner(currentPost)) {
           <app-post-settings-dropdown
-            class="absolute-top-right"
+            class="absolute-top-right settings"
             (modeChange)="modeChange.emit($event)"
             (deletePost)="onDeletePost()"
           ></app-post-settings-dropdown>

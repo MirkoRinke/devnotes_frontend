@@ -11,6 +11,10 @@
   border-radius: px-to-rem(15);
   padding: px-to-rem(25) px-to-rem(50);
 
+  @media (max-width: var.$breakpoint-sm) {
+    padding: px-to-rem(10) px-to-rem(20);
+  }
+
   .header {
     @include display-flex($direction: column, $gap: px-to-rem(25));
 
@@ -19,10 +23,32 @@
 
       @include display-flex($align: center, $justify: space-between);
       border-bottom: 2px solid var(--font-primary-color-50);
-      padding-bottom: px-to-rem(10);
 
       .left-section {
         @include display-flex($align: center, $gap: px-to-rem(10));
+
+        .current-version {
+          @include display-flex($align: center);
+          height: px-to-rem(40);
+
+          @media (max-width: var.$breakpoint-sm) {
+            height: px-to-rem(60);
+          }
+        }
+      }
+
+      .right-section {
+        @include display-flex($align: center);
+
+        .settings {
+          @include display-flex($align: center);
+          height: px-to-rem(40);
+
+          @media (max-width: var.$breakpoint-sm) {
+            height: px-to-rem(50);
+            margin-top: px-to-rem(10);
+          }
+        }
       }
     }
 
