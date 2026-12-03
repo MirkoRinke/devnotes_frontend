@@ -11,7 +11,7 @@
         class="icon"
         [class.isOwner]="this.isOwner(post)"
         [class.isLiked]="post?.is_liked || this.isOwner(post) ? true : false"
-        [innerHTML]="svgIconsService.returnIcon(getLikeIconName(post), 'like')"
+        [innerHTML]="svgIconsService.returnIcon(getLikeIconName(post), 'engagement-icon')"
       ></span>
     </div>
     <div
@@ -23,7 +23,7 @@
       <span
         class="icon"
         [class.isFavorited]="post?.is_favorited ? true : false"
-        [innerHTML]="svgIconsService.returnIcon(getFavoriteIconName(post), 'favorite')"
+        [innerHTML]="svgIconsService.returnIcon(getFavoriteIconName(post), 'engagement-icon')"
       ></span>
     </div>
     <div
@@ -35,7 +35,7 @@
         class="icon"
         [class.copied]="isCopied"
         [class.copy-failed]="copiedFailed"
-        [innerHTML]="svgIconsService.returnIcon('share', 'share')"
+        [innerHTML]="svgIconsService.returnIcon('share', 'engagement-icon share')"
       ></span>
     </div>
   </div>
