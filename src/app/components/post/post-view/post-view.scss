@@ -95,8 +95,8 @@
       &::before {
         content: '';
         height: 1px;
-        min-width: px-to-rem(100);
-        max-width: px-to-rem(100);
+        min-width: 5%;
+        max-width: 10%;
         background-color: var(--font-primary-color-20);
       }
 
@@ -104,7 +104,7 @@
         content: '';
         height: 1px;
         flex-grow: 1;
-        min-width: px-to-rem(100);
+        min-width: 5%;
         background-color: var(--font-primary-color-20);
       }
     }

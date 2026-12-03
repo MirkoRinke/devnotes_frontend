@@ -53,7 +53,12 @@
 
   <section class="content">
     <div class="title-wrapper">
-      <h2 class="title">{{ currentPost.title }}</h2>
+      <h2
+        class="title"
+        [title]="currentPost.title"
+      >
+        {{ currentPost.title }}
+      </h2>
     </div>
 
     <app-post-description [description]="currentPost.description ?? null"></app-post-description>
