@@ -38,7 +38,7 @@
 
     .copy-button {
       @include button-preset();
-      @include copy-interactions($class: 'copy');
+      @include copy-interactions($class: '.copy');
 
       &::ng-deep .copy {
         transition: fill var.$transition-duration-medium ease-in-out;
