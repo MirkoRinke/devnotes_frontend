@@ -53,7 +53,11 @@
     }
 
     .info-bar {
-      @include display-flex($align: center, $justify: space-between);
+      @include display-flex($align: center, $justify: space-between, $gap: px-to-rem(25));
+
+      @media (max-width: var.$breakpoint-xs) {
+        flex-wrap: wrap;
+      }
     }
 
     .post-meta-info {
