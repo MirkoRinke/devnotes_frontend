@@ -14,7 +14,7 @@
       <button
         class="expand-collapse-button"
         (mousedown)="toggleExpanded(); $event.preventDefault()"
-        [innerHTML]="svgIconsService.returnIcon(isExpanded ? 'collapse' : 'expand')"
+        [innerHTML]="svgIconsService.returnIcon(isExpanded ? 'collapse' : 'expand', 'expand-collapse')"
       ></button>
     </div>
 
