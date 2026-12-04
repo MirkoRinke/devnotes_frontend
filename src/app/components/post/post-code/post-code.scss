@@ -5,7 +5,8 @@
 :host {
   --codeTextarea-max-height: #{px-to-rem(300)};
   --codeTextarea-min-height: #{px-to-rem(100)};
-  --codeTextarea-padding-right: #{px-to-rem(75)};
+  --description-padding-top: #{px-to-rem(10)};
+  --description-padding-right: #{px-to-rem(5)};
 
   &:has(.expanded) {
     --codeTextarea-max-height: none;
@@ -13,7 +14,9 @@
 }
 
 .code-container {
-  @include content-highlight-box();
+  position: relative;
+
+  @include content-highlight-box($padding: px-to-rem(0) px-to-rem(15) px-to-rem(25) px-to-rem(25));
 
   transition:
     box-shadow var.$transition-duration-medium ease-in-out,
@@ -22,31 +25,23 @@
   @include focus-highlight-style($focus-highlight-class: '.code-textarea');
 
   .code-header {
-    @include display-flex(center, flex-end);
-    gap: px-to-rem(10);
-    position: sticky;
-    top: px-to-rem(15);
-    margin-bottom: px-to-rem(15);
+    @include display-flex($align: center, $justify: flex-end, $gap: px-to-rem(10));
+    @include position($position: sticky, $top: px-to-rem(0));
+
+    border-bottom: px-to-rem(2) solid var(--font-primary-color-25);
+    background-color: var(--page-secondary-color-45);
+    padding-block: px-to-rem(10);
 
     .expand-collapse-button {
       @include expand-collapse-button();
     }
 
     .copy-button {
-      @include button-preset();
-      @include copy-interactions($class: '.copy');
-
-      &::ng-deep .copy {
-        transition: fill var.$transition-duration-medium ease-in-out;
-        width: px-to-rem(15);
-        height: px-to-rem(15);
-        fill: var(--font-primary-color-50);
-      }
+      @include copy-button();
     }
   }
 
   .code-view {
-    overflow-wrap: break-word;
     max-width: 100%;
 
     background: transparent;
@@ -55,21 +50,19 @@
 
     margin: 0;
     padding: 0;
+
+    padding-top: var(--description-padding-top);
     padding-right: var(--codeTextarea-padding-right);
 
     max-height: var(--codeTextarea-max-height);
     min-height: var(--codeTextarea-min-height);
 
-    scrollbar-width: thin;
-    scrollbar-color: var(--page-secondary-color-100) transparent;
-
     overflow-y: scroll;
+    @include custom-scrollbar();
 
     & code {
-      @include font-settings(16, 400);
+      @include font-settings($font-size: 16, $font-weight: 400);
       line-height: 1.5;
-      white-space: pre-wrap !important; // Overwrite prism.js styles
-      word-break: break-all !important; // Overwrite prism.js styles
 
       &.empty {
         color: var(--font-primary-color-50);
@@ -78,26 +71,25 @@
   }
 
   .code-textarea {
-    @include font-settings(16, 400);
     display: block;
-    line-height: 1.5;
-    white-space: pre-wrap;
-    word-break: break-all;
-
-    background-color: transparent;
-
-    color: var(--font-primary-color-100);
-    resize: none;
     width: 100%;
+
+    @include font-settings($font-size: 16, $font-weight: 400, $color: var(--font-primary-color-100));
+
+    line-height: 1.5;
+    white-space: pre;
+    overflow-wrap: normal;
+    word-break: normal;
+    overflow-x: auto;
 
     padding-right: var(--codeTextarea-padding-right);
 
-    scrollbar-width: thin;
-    scrollbar-color: var(--page-secondary-color-100) transparent;
-
+    background-color: transparent;
     outline: unset;
     border: none;
+    resize: none;
 
+    @include custom-scrollbar();
     @include placeholder();
   }
 }
