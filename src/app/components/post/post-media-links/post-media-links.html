@@ -2,7 +2,7 @@
   @if (externalSource.images) {
     <button
       [title]="'Bilder'"
-      [innerHTML]="svgIconsService.returnIcon('image')"
+      [innerHTML]="svgIconsService.returnIcon('image', 'media-links-icon')"
       (click)="triggerOpenResourceModal('images')"
     ></button>
   }
@@ -10,7 +10,7 @@
   @if (externalSource.videos) {
     <button
       [title]="'Videos'"
-      [innerHTML]="svgIconsService.returnIcon('video')"
+      [innerHTML]="svgIconsService.returnIcon('video', 'media-links-icon')"
       (click)="triggerOpenResourceModal('videos')"
     ></button>
   }
@@ -18,7 +18,7 @@
   @if (externalSource.resources) {
     <button
       [title]="'Resources'"
-      [innerHTML]="svgIconsService.returnIcon('resources')"
+      [innerHTML]="svgIconsService.returnIcon('resources', 'media-links-icon')"
       (click)="triggerOpenResourceModal('resources')"
     ></button>
   }
