@@ -143,21 +143,33 @@
       @include display-flex($align: start, $justify: space-between, $gap: px-to-rem(25));
       min-height: px-to-rem(35);
 
+      @media (max-width: var.$breakpoint-lg) {
+        flex-direction: column;
+      }
+
       .tech-stack-section,
       .media-links-section {
         @include display-flex($align: center, $gap: px-to-rem(15));
-
         @include absolute-child($class: '.badge', $bottom: 100%, $left: 0);
+
+        @media (max-width: var.$breakpoint-lg) {
+          flex-direction: row;
+          align-self: end;
+          &.media-links-section {
+            flex-direction: row-reverse;
+          }
+        }
 
         .add-tech-stack-button,
         .add-media-links-button {
           @include button-preset();
           @include display-flex($align: center);
 
+          align-self: start;
+
           &:hover {
             cursor: pointer;
-            &::ng-deep .add_tech_stack,
-            &::ng-deep .add_media_links {
+            &::ng-deep .footer-meta-icons {
               fill: var(--glow-green-color-100);
             }
 
@@ -167,8 +179,7 @@
             }
           }
 
-          &::ng-deep .add_tech_stack,
-          &::ng-deep .add_media_links {
+          &::ng-deep .footer-meta-icons {
             width: px-to-rem(25);
             height: px-to-rem(25);
             fill: var(--green-color-100);
@@ -269,6 +280,21 @@
 
       .action-buttons {
         @include display-flex($align: center, $gap: px-to-rem(15));
+
+        align-self: start;
+
+        @media (max-width: var.$breakpoint-lg) {
+          flex-wrap: wrap;
+        }
+
+        .save-button {
+          margin-left: px-to-rem(25);
+
+          @media (max-width: var.$breakpoint-lg) {
+            margin-left: px-to-rem(0);
+            margin-top: px-to-rem(15);
+          }
+        }
 
         .reset-button,
         .cancel-button,

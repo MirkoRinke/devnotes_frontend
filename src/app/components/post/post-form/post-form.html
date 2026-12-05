@@ -206,7 +206,7 @@
             class="add-tech-stack-button"
             type="button"
             [title]="'Tech Stack hinzufügen'"
-            [innerHTML]="svgIconsService.returnIcon('add_tech_stack')"
+            [innerHTML]="svgIconsService.returnIcon('add_tech_stack', 'footer-meta-icons')"
             (click)="openTechStackModal()"
           ></button>
 
@@ -232,7 +232,7 @@
             class="add-media-links-button"
             type="button"
             [title]="'Medienlinks hinzufügen'"
-            [innerHTML]="svgIconsService.returnIcon('add_media_links')"
+            [innerHTML]="svgIconsService.returnIcon('add_media_links', 'footer-meta-icons')"
             (click)="openMediaLinksEditorModal('images')"
           ></button>
           <app-post-media-links
@@ -285,8 +285,6 @@
           >
             <span [innerHTML]="svgIconsService.returnIcon('action_cancel')"></span> Abbrechen
           </button>
-
-          <span class="separator">|</span>
 
           <button
             class="save-button"
