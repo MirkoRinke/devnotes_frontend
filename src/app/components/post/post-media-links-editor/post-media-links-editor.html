@@ -55,56 +55,58 @@
     </button>
   </div>
   <div class="content">
-    <div
-      class="input-group add-new"
-      [class.is-overflowing-x]="isOverflowingY"
-    >
-      <app-badge
-        class="badge"
-        [messages]="messages['mediaLinks']"
-        [caret]="'center'"
-      ></app-badge>
+    <app-badge
+      class="badge"
+      [messages]="messages['mediaLinks']"
+      [caret]="'left'"
+    ></app-badge>
 
-      <input
-        class="input"
-        type="text"
-        name="newLink"
-        [title]="'Add a new ' + currentType.slice(0, -1) + ' link'"
-        [placeholder]="'Add a new ' + currentType.slice(0, -1) + ' link'"
-        #newLink
-        (keydown.enter)="pushToArray(newLink.value, null); newLink.value = ''"
-      />
-      <button
-        class="add-button"
-        [title]="'Add a new ' + currentType.slice(0, -1) + ' link'"
-        (click)="pushToArray(newLink.value, null); newLink.value = ''"
-        [innerHTML]="svgIconsService.returnIcon('add_media_links')"
-      ></button>
-    </div>
+    <div class="input-group-wrapper">
+      <div
+        class="input-group add-new"
+        [class.is-overflowing-y]="isOverflowingY"
+      >
+        <input
+          class="input"
+          type="text"
+          name="newLink"
+          [title]="'Add a new ' + currentType.slice(0, -1) + ' link'"
+          [placeholder]="'Add a new ' + currentType.slice(0, -1) + ' link'"
+          #newLink
+          (keydown.enter)="pushToArray(newLink.value, null); newLink.value = ''"
+        />
+        <button
+          class="add-button"
+          [title]="'Add a new ' + currentType.slice(0, -1) + ' link'"
+          (click)="pushToArray(newLink.value, null); newLink.value = ''"
+          [innerHTML]="svgIconsService.returnIcon('add_media_links')"
+        ></button>
+      </div>
 
-    <div
-      class="inputs"
-      #inputsContainer
-    >
-      @for (input of currentArray; track $index) {
-        <div class="input-group">
-          <input
-            class="input"
-            type="text"
-            name="link-{{ $index }}"
-            [maxLength]="2048"
-            [title]="input"
-            (keydown.enter)="pushToArray($event.target.value, $index)"
-            [value]="input"
-          />
-          <button
-            class="remove-button"
-            (click)="removeFromArray($index)"
-            title="Delete this link"
-            [innerHTML]="svgIconsService.returnIcon('delete_media_links')"
-          ></button>
-        </div>
-      }
+      <div
+        class="inputs"
+        #inputsContainer
+      >
+        @for (input of currentArray; track $index) {
+          <div class="input-group">
+            <input
+              class="input"
+              type="text"
+              name="link-{{ $index }}"
+              [maxLength]="2048"
+              [title]="input"
+              (keydown.enter)="pushToArray($event.target.value, $index)"
+              [value]="input"
+            />
+            <button
+              class="remove-button"
+              (click)="removeFromArray($index)"
+              title="Delete this link"
+              [innerHTML]="svgIconsService.returnIcon('delete_media_links')"
+            ></button>
+          </div>
+        }
+      </div>
     </div>
   </div>
 </div>

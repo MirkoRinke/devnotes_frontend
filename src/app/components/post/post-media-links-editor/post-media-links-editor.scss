@@ -2,6 +2,19 @@
 @use '../../../../var' as var;
 @use '../../../../mixins' as *;
 
+:host {
+  --modal-height: 60%;
+  --modal-width: 60%;
+
+  @media (max-width: var.$breakpoint-lg) {
+    --modal-width: 80%;
+  }
+
+  @media (max-width: var.$breakpoint-md) {
+    --modal-width: 90%;
+  }
+}
+
 :host(.overlay) {
   @include display-flex(center, center);
   @include absolute-overlay($animation-style: fade);
@@ -12,13 +25,18 @@
 
   background-color: var(--page-primary-color-100);
   border-radius: px-to-rem(15);
-  padding: px-to-rem(25) px-to-rem(50) px-to-rem(25) px-to-rem(50);
 
-  max-width: 50%;
-  min-width: 50%;
+  padding: px-to-rem(25) px-to-rem(50);
 
-  min-height: px-to-rem(400);
-  max-height: px-to-rem(400);
+  @media (max-width: var.$breakpoint-sm) {
+    padding: px-to-rem(10) px-to-rem(20);
+  }
+
+  max-width: var(--modal-width);
+  min-width: var(--modal-width);
+
+  min-height: var(--modal-height);
+  max-height: var(--modal-height);
 
   @include modal-header();
 
@@ -26,6 +44,8 @@
     @include display-flex(center, start);
     gap: px-to-rem(25);
     margin-top: px-to-rem(25);
+
+    flex-wrap: wrap;
 
     .tab {
       @include button-preset();
@@ -55,63 +75,73 @@
 
   .content {
     @include display-flex(center, start, column);
-    overflow: hidden;
-
     flex-grow: 1;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
 
-    scrollbar-width: thin;
-    scrollbar-color: var(--page-secondary-color-100) transparent;
+    padding-top: px-to-rem(20);
 
-    .input-group {
-      @include display-flex(center, center);
-      gap: px-to-rem(15);
+    @include absolute-child($class: '.badge', $bottom: calc(100% - px-to-rem(20)), $left: 0px, $z-index: 10);
+
+    .input-group-wrapper {
+      @include display-flex(center, start, column);
+      overflow: hidden;
+      max-height: 100%;
+      min-height: 0;
       width: 100%;
 
-      .input {
-        @include input-feld($height: 30px);
-        margin-block: px-to-rem(10);
-      }
+      @include custom-scrollbar();
 
-      .remove-button,
-      .add-button {
-        @include button-preset();
+      .input-group {
         @include display-flex(center, center);
+        gap: px-to-rem(15);
+        width: 100%;
 
-        cursor: pointer;
-
-        &::ng-deep .delete_media_links,
-        &::ng-deep .add_media_links {
-          width: px-to-rem(20);
-          height: px-to-rem(20);
-          fill: var(--font-primary-color-50);
+        .input {
+          @include input-feld($height: 30px);
+          margin-block: px-to-rem(10);
         }
 
-        &:hover {
-          &::ng-deep .delete_media_links {
-            fill: var(--red-color-100);
-            transition: fill var.$transition-duration-medium ease-in-out;
+        .remove-button,
+        .add-button {
+          @include button-preset();
+          @include display-flex(center, center);
+
+          cursor: pointer;
+
+          &::ng-deep .delete_media_links,
+          &::ng-deep .add_media_links {
+            width: px-to-rem(20);
+            height: px-to-rem(20);
+            fill: var(--font-primary-color-50);
           }
 
-          &::ng-deep .add_media_links {
-            fill: var(--green-color-100);
-            transition: fill var.$transition-duration-medium ease-in-out;
+          &:hover {
+            &::ng-deep .delete_media_links {
+              fill: var(--red-color-100);
+              transition: fill var.$transition-duration-medium ease-in-out;
+            }
+
+            &::ng-deep .add_media_links {
+              fill: var(--green-color-100);
+              transition: fill var.$transition-duration-medium ease-in-out;
+            }
           }
         }
       }
-      @include absolute-child($class: '.badge', $bottom: 100%, $left: 0px, $z-index: 10);
     }
+
     .add-new {
       padding-right: px-to-rem(11);
 
-      &.is-overflowing-x {
+      &.is-overflowing-y {
         padding-right: px-to-rem(22);
       }
 
-      margin-top: px-to-rem(50);
-
       .input {
-        margin-block: unset;
-        margin-bottom: px-to-rem(10);
+        margin-block: unset !important;
+        margin-bottom: px-to-rem(10) !important;
       }
     }
 
