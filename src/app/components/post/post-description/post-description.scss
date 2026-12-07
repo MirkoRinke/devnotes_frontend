@@ -66,6 +66,9 @@
     display: block;
     width: 100%;
 
+    padding-top: var(--description-padding-top);
+    padding-right: var(--description-padding-right);
+
     min-height: var(--description-min-height);
     max-height: var(--description-max-height);
 
