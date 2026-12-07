@@ -115,10 +115,19 @@
 
     .footer-meta {
       @include display-flex($align: start, $justify: space-between, $gap: px-to-rem(25));
+
+      @media (max-width: var.$breakpoint-lg) {
+        align-items: end;
+        flex-direction: column;
+      }
     }
 
     .footer-sub {
       @include display-flex($align: start, $justify: space-between, $gap: px-to-rem(25));
+
+      @media (max-width: var.$breakpoint-lg) {
+        flex-direction: column;
+      }
 
       .tags-reminder {
         @include display-flex($align: center, $gap: px-to-rem(20));
@@ -150,6 +159,10 @@
       .post-status-info {
         @include display-flex($align: center, $gap: px-to-rem(10));
         flex-shrink: 0;
+
+        @media (max-width: var.$breakpoint-lg) {
+          align-self: flex-end;
+        }
 
         .icon-container {
           @include display-flex($align: center);
