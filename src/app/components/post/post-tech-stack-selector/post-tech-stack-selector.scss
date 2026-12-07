@@ -2,6 +2,19 @@
 @use '../../../../var' as var;
 @use '../../../../mixins' as *;
 
+:host {
+  --modal-height: 60%;
+  --modal-width: 60%;
+
+  @media (max-width: var.$breakpoint-lg) {
+    --modal-width: 80%;
+  }
+
+  @media (max-width: var.$breakpoint-md) {
+    --modal-width: 90%;
+  }
+}
+
 :host(.overlay) {
   @include display-flex(center, center);
   @include absolute-overlay($animation-style: fade);
@@ -17,13 +30,18 @@
 
   background-color: var(--page-primary-color-100);
   border-radius: px-to-rem(15);
-  padding: px-to-rem(25) px-to-rem(50) px-to-rem(25) px-to-rem(50);
 
-  max-width: 50%;
-  min-width: 50%;
+  padding: px-to-rem(25) px-to-rem(50);
 
-  min-height: px-to-rem(400);
-  max-height: px-to-rem(400);
+  @media (max-width: var.$breakpoint-sm) {
+    padding: px-to-rem(10) px-to-rem(20);
+  }
+
+  max-width: var(--modal-width);
+  min-width: var(--modal-width);
+
+  min-height: var(--modal-height);
+  max-height: var(--modal-height);
 
   @include modal-header();
 
@@ -38,14 +56,21 @@
 
     flex-grow: 1;
 
-    scrollbar-width: thin;
-    scrollbar-color: var(--page-secondary-color-100) transparent;
+    @include custom-scrollbar();
 
     .favorites,
     .available {
       @include display-grid();
       grid-template-columns: repeat(4, 1fr);
       width: 100%;
+
+      @media (max-width: var.$breakpoint-sm) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @media (max-width: var.$breakpoint-xs) {
+        grid-template-columns: repeat(1, 1fr);
+      }
 
       .value {
         @include button-preset();
