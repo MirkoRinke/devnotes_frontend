@@ -12,6 +12,7 @@
 
     &:not(.active) {
       cursor: default;
+      pointer-events: none;
     }
 
     .display-name {
