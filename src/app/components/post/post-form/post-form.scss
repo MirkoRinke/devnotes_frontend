@@ -77,13 +77,12 @@
 
     .post-meta-info {
       @include display-flex($align: center, $gap: px-to-rem(25));
-      margin-top: px-to-rem(25);
       flex-wrap: wrap;
 
       .post-type-section,
       .post-category-section,
       .post-syntax-section {
-        @include absolute-child($class: '.badge', $bottom: 100%);
+        @include absolute-child($class: '.badge', $bottom: 100%, $z-index: 2);
         border-bottom: 2px solid var(--font-primary-color-50);
         height: px-to-rem(40);
       }
@@ -113,8 +112,8 @@
       &::before {
         content: '';
         height: 1px;
-        min-width: px-to-rem(100);
-        max-width: px-to-rem(100);
+        min-width: 5%;
+        max-width: 10%;
         background-color: var(--font-primary-color-20);
       }
 
@@ -122,7 +121,7 @@
         content: '';
         height: 1px;
         flex-grow: 1;
-        min-width: px-to-rem(100);
+        min-width: 5%;
         background-color: var(--font-primary-color-20);
       }
     }
@@ -230,9 +229,17 @@
       gap: px-to-rem(50);
       min-height: px-to-rem(35);
 
+      @media (max-width: var.$breakpoint-lg) {
+        flex-direction: column;
+      }
+
       .tags-section {
         @include display-flex($align: center);
         gap: px-to-rem(15);
+
+        @media (max-width: var.$breakpoint-lg) {
+          align-self: flex-end;
+        }
 
         .add-tags-button {
           @include button-preset();
@@ -284,16 +291,12 @@
         align-self: start;
 
         @media (max-width: var.$breakpoint-lg) {
-          flex-wrap: wrap;
+          align-self: flex-end;
         }
 
-        .save-button {
-          margin-left: px-to-rem(25);
-
-          @media (max-width: var.$breakpoint-lg) {
-            margin-left: px-to-rem(0);
-            margin-top: px-to-rem(15);
-          }
+        @media (max-width: var.$breakpoint-xs) {
+          flex-wrap: wrap;
+          justify-content: flex-end;
         }
 
         .reset-button,

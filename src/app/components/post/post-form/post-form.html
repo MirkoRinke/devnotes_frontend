@@ -47,7 +47,7 @@
       <div class="info-bar">
         <app-content-user-badge
           [user]="currentUser"
-          [menuActive]="true"
+          [menuActive]="false"
         ></app-content-user-badge>
 
         <app-post-engagement
@@ -56,6 +56,31 @@
         ></app-post-engagement>
       </div>
       <div class="post-meta-info">
+        <div class="post-syntax-section">
+          <app-badge
+            class="badge"
+            [messages]="getSyntaxHighlightingBadgeMessage() ? messages['syntax_highlighting'] : null"
+            [caret]="'left'"
+            [animationDelay]="(getErrorIndex('syntax_highlighting') ?? 0) * badgeAnimationDelay"
+          ></app-badge>
+
+          <app-query-params-dropdown
+            class="post-from-dropdown"
+            [mode]="'Component'"
+            [features]="{ showCount: false, enableSearch: true, enableAllOption: false, translateValues: false }"
+            [display]="{
+              label: 'syntax',
+              key: 'entityValue',
+              currentValue: getCurrentValue('syntax_highlighting', ''),
+              emptyStateLabel: 'Auswählen',
+              translatePath: translatePath,
+            }"
+            [endPoint]="'POST_ALLOWED_VALUES'"
+            [params]="['?filter[type]=language&select=count:name']"
+            (selectionChange)="patchDropdownValues($event, 'syntax_highlighting')"
+          ></app-query-params-dropdown>
+        </div>
+
         <div class="post-type-section">
           <app-badge
             class="badge"
@@ -103,31 +128,6 @@
             [endPoint]="'POST_ALLOWED_VALUES'"
             [params]="getAllowedValuesParams('category')"
             (selectionChange)="patchDropdownValues($event, 'category')"
-          ></app-query-params-dropdown>
-        </div>
-
-        <div class="post-syntax-section">
-          <app-badge
-            class="badge"
-            [messages]="getSyntaxHighlightingBadgeMessage() ? messages['syntax_highlighting'] : null"
-            [caret]="'left'"
-            [animationDelay]="(getErrorIndex('syntax_highlighting') ?? 0) * badgeAnimationDelay"
-          ></app-badge>
-
-          <app-query-params-dropdown
-            class="post-from-dropdown"
-            [mode]="'Component'"
-            [features]="{ showCount: false, enableSearch: true, enableAllOption: false, translateValues: false }"
-            [display]="{
-              label: 'syntax',
-              key: 'entityValue',
-              currentValue: getCurrentValue('syntax_highlighting', ''),
-              emptyStateLabel: 'Auswählen',
-              translatePath: translatePath,
-            }"
-            [endPoint]="'POST_ALLOWED_VALUES'"
-            [params]="['?filter[type]=language&select=count:name']"
-            (selectionChange)="patchDropdownValues($event, 'syntax_highlighting')"
           ></app-query-params-dropdown>
         </div>
       </div>
