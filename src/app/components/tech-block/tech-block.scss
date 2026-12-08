@@ -18,8 +18,12 @@
   @media (max-width: var.$breakpoint-xs) {
     --tile-height: #{px-to-rem(100)};
     --tile-width: #{px-to-rem(100)};
-    --column-gap: #{px-to-rem(25)};
-    --row-gap: #{px-to-rem(12)};
+    --column-gap: #{px-to-rem(12)};
+    --row-gap: #{px-to-rem(6)};
+  }
+
+  @media (max-width: var.$breakpoint-xxs) {
+    --column-gap: #{px-to-rem(8)};
   }
 
   &:not(.active) {
