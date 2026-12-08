@@ -11,6 +11,11 @@
   --column-gap: #{px-to-rem(50)};
   --row-gap: #{px-to-rem(25)};
 
+  --icon-height: #{px-to-rem(50)};
+  --icon-width: #{px-to-rem(50)};
+
+  --ellipsis-lines: 5;
+
   @media (max-width: var.$breakpoint-lg) {
     --tile-width: #{px-to-rem(230)};
     --tile-height: #{px-to-rem(230)};
@@ -19,10 +24,32 @@
   }
 
   @media (max-width: var.$breakpoint-sm) {
-    --tile-width: #{px-to-rem(180)};
-    --tile-height: #{px-to-rem(180)};
-    --column-gap: #{px-to-rem(25)};
-    --row-gap: #{px-to-rem(12)};
+    --tile-width: #{px-to-rem(185)};
+    --tile-height: #{px-to-rem(185)};
+
+    --icon-height: #{px-to-rem(35)};
+    --icon-width: #{px-to-rem(35)};
+
+    --ellipsis-lines: 4;
+  }
+
+  @media (max-width: var.$breakpoint-xs) {
+    --tile-width: #{px-to-rem(150)};
+    --tile-height: #{px-to-rem(150)};
+
+    --icon-height: #{px-to-rem(25)};
+    --icon-width: #{px-to-rem(25)};
+
+    --ellipsis-lines: 3;
+  }
+
+  @media (max-width: var.$breakpoint-xxs) {
+    --tile-width: #{px-to-rem(140)};
+    --tile-height: #{px-to-rem(140)};
+    --column-gap: #{px-to-rem(8)};
+    --row-gap: #{px-to-rem(6)};
+
+    --ellipsis-lines: 2;
   }
 }
 
@@ -41,7 +68,7 @@
     grid-template-columns: repeat(auto-fill, var(--tile-width));
 
     .tile {
-      @include display-flex($align: center, $justify: space-between, $direction: column, $gap: px-to-rem(10));
+      @include display-flex($align: center, $justify: start, $direction: column, $gap: px-to-rem(10));
       background-color: var(--page-primary-color-100);
       width: var(--tile-width);
       height: var(--tile-height);
@@ -53,13 +80,14 @@
 
       .content {
         @include display-flex($align: center, $justify: start, $gap: px-to-rem(15));
+        max-height: max-content;
         width: 100%;
-        min-height: 0;
+        flex: 1;
 
         .container {
           @include display-flex($align: center, $justify: center);
-          height: 100%;
-          min-width: 0;
+          height: var(--icon-height);
+          width: var(--icon-width);
 
           @include svg-icon($icon-class: '.tile-icon', $height: 100%, $width: 100%, $fill-color: var(--font-primary-color-100));
         }
@@ -72,18 +100,24 @@
       }
 
       .description-container {
-        max-height: 50%;
-        min-height: 50%;
+        min-height: 0;
 
         .description {
           @include font-settings();
-          @include multiline-ellipsis(5);
+          @include multiline-ellipsis(var(--ellipsis-lines));
+          height: 100%;
+          min-height: 100%;
+
+          @media (max-width: var.$breakpoint-xxs) {
+            word-break: break-all;
+          }
         }
       }
 
       .count-container {
-        @include display-flex($align: center);
+        @include display-flex($align: end);
         width: 100%;
+        flex: 1;
 
         .count {
           @include font-settings();
