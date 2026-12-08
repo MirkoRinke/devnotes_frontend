@@ -7,7 +7,7 @@
 }
 
 .tech-stack {
-  @include display-flex($align: center, $gap: px-to-rem(15));
+  @include display-flex($align: center, $justify: flex-end, $gap: px-to-rem(15));
   flex-wrap: wrap;
 
   .language,
