@@ -11,6 +11,10 @@
   &:has(.expanded) {
     --description-max-height: none;
   }
+
+  @media (max-width: var.$breakpoint-sm) {
+    --description-max-height: #{px-to-rem(150)};
+  }
 }
 
 .description-container {
