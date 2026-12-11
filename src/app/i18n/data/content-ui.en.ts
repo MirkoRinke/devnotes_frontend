@@ -431,6 +431,12 @@ export const CONTENT_UI_EN: ContentUI = {
       versionDisplay: 'Show version history',
     },
   },
+  PostSettingsDropdown: {
+    label: 'Settings',
+    edit: 'Edit',
+    delete: 'Delete',
+    ariaLabel: {},
+  },
 
   /* Page section */
   Network: {
