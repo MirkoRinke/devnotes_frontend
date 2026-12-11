@@ -3,6 +3,8 @@ import { Component, Output, EventEmitter } from '@angular/core';
 import { SvgIconsService } from '../../../../services/svg.icons.service';
 import { RouterLink } from '@angular/router';
 
+import { TranslatePipe } from '../../../../i18n/translate-pipe';
+
 import { ClickOutsideDirective } from '../../../../directives/click-outside.directive';
 import { EscapeCloseDirective } from '../../../../directives/escape-close.directive';
 import { AutoFocusDirective } from '../../../../directives/auto-focus.directive';
@@ -12,23 +14,23 @@ import type { PostMode } from '../../../../interfaces/post-mode';
 
 @Component({
   selector: 'app-post-settings-dropdown',
-  imports: [RouterLink, ClickOutsideDirective, EscapeCloseDirective, AutoFocusDirective, RovingFocusDirective],
+  imports: [RouterLink, ClickOutsideDirective, EscapeCloseDirective, AutoFocusDirective, RovingFocusDirective, TranslatePipe],
   templateUrl: './post-settings-dropdown.html',
   styleUrl: './post-settings-dropdown.scss',
 })
 export class PostSettingsDropdown {
-  @Output() modeChange = new EventEmitter<PostMode>();
-  @Output() deletePost = new EventEmitter<void>();
+  @Output() readonly modeChange = new EventEmitter<PostMode>();
+  @Output() readonly deletePost = new EventEmitter<void>();
 
-  isPostSettingsDropdownOpen = false;
-  isPostSettingsDropdownAnimating = false;
+  public isPostSettingsDropdownOpen = false;
+  public isPostSettingsDropdownAnimating = false;
 
-  constructor(public svgIconsService: SvgIconsService) {}
+  constructor(public readonly svgIconsService: SvgIconsService) {}
 
   /**
    * Toggle Settings Dropdown
    */
-  toggleSettingsDropdown() {
+  public toggleSettingsDropdown(): void {
     if (this.isPostSettingsDropdownOpen) {
       this.isPostSettingsDropdownAnimating = false;
     } else {
@@ -42,7 +44,7 @@ export class PostSettingsDropdown {
    *
    * @param event
    */
-  onAnimationEnd(event: AnimationEvent) {
+  public onAnimationEnd(event: AnimationEvent): void {
     if (event.animationName.endsWith('animated-out') && this.isPostSettingsDropdownOpen) {
       this.isPostSettingsDropdownOpen = false;
     }
@@ -53,21 +55,21 @@ export class PostSettingsDropdown {
    *
    * @param mode
    */
-  switchMode(mode: PostMode) {
+  public switchMode(mode: PostMode): void {
     this.modeChange.emit(mode);
   }
 
   /**
    * Emit delete post event
    */
-  onDeletePost() {
+  public onDeletePost(): void {
     this.deletePost.emit();
   }
 
   /**
    * Close settings dropdown
    */
-  closeSettingsDropdown() {
+  public closeSettingsDropdown(): void {
     this.isPostSettingsDropdownAnimating = false;
   }
 }

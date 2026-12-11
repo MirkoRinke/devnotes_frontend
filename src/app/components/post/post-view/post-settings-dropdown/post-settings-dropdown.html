@@ -1,3 +1,5 @@
+@let translatePath = 'PostSettingsDropdown' + '.';
+
 <div
   class="post-settings-dropdown"
   appClickOutsideDirective
@@ -7,53 +9,57 @@
   [appEscapeCloseEnabled]="isPostSettingsDropdownOpen"
   (escapePressed)="toggleSettingsDropdown()"
   appRovingFocusDirective
-  role="listbox"
 >
   <button
     class="label"
     type="button"
     (click)="toggleSettingsDropdown()"
+    [attr.aria-haspopup]="'menu'"
+    [attr.aria-expanded]="isPostSettingsDropdownOpen"
+    [attr.aria-controls]="'post-settings-dropdown-values'"
   >
-    <p>Settings</p>
+    {{ translatePath + 'label' | translate }}
     <span
-      class="chevron-icon"
-      [class.active]="true"
+      class="chevron-icon active"
       [class.open]="isPostSettingsDropdownOpen"
       [innerHTML]="svgIconsService.returnIcon('chevron')"
+      aria-hidden="true"
     ></span>
   </button>
   @if (isPostSettingsDropdownOpen) {
     <div
+      id="post-settings-dropdown-values"
       class="values"
       [class.active]="isPostSettingsDropdownOpen"
       [class.animated-in]="isPostSettingsDropdownAnimating"
       [class.animated-out]="!isPostSettingsDropdownAnimating"
       (animationend)="onAnimationEnd($event)"
       appAutoFocusDirective
+      role="menu"
     >
       <button
         class="value"
         type="button"
-        role="option"
+        role="menuitem"
         (click)="switchMode('edit')"
         appAutoFocusTarget
       >
-        Edit
+        {{ translatePath + 'edit' | translate }}
       </button>
       <span class="divider"></span>
       <button
         class="value"
         type="button"
-        role="option"
+        role="menuitem"
         (click)="onDeletePost(); closeSettingsDropdown()"
       >
-        Delete
+        {{ translatePath + 'delete' | translate }}
       </button>
-      <!--TODO Only for testing purposes -->
+      <!--TODO Only for testing purposes , remove this button in production -->
       <button
         class="value"
         type="button"
-        role="option"
+        role="menuitem"
         [routerLink]="['/post-create']"
       >
         Erstellen

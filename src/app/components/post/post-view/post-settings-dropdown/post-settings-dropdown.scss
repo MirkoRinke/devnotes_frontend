@@ -8,31 +8,29 @@
   position: relative;
 }
 
-:host(.absolute-top-right) {
-  .post-settings-dropdown {
-    @include display-flex($align: center);
-    height: 100%;
+.post-settings-dropdown {
+  @include display-flex($align: center);
+  height: 100%;
 
-    @media (max-width: var.$breakpoint-sm) {
-      align-items: start;
-    }
-
-    .label {
-      @include button-preset();
-      @include display-flex($align: center, $justify: end, $direction: row, $gap: px-to-rem(10));
-      @include font-settings($font-size: 16, $color: var(--font-primary-color-100));
-
-      @include chevron-icon();
-    }
-
-    @include dropdown-values($orientation: right, $width: max-content, $max-width: max-content);
-    @include value-list-item($height: unset, $width: 100%, $justify-content: end);
-
-    .values {
-      border-top: 2px solid var(--font-primary-color-50);
-      width: max-content;
-    }
-
-    @include divider();
+  @media (max-width: var.$breakpoint-sm) {
+    align-items: start;
   }
+
+  .label {
+    @include button-preset();
+    @include display-flex($align: center, $justify: end, $direction: row, $gap: px-to-rem(10));
+    @include font-settings($font-size: 16, $color: var(--font-primary-color-100));
+
+    @include chevron-icon();
+  }
+
+  @include dropdown-values($orientation: right, $width: max-content, $max-width: max-content);
+  @include value-list-item($height: unset, $width: 100%, $justify-content: end);
+
+  .values {
+    border-top: 2px solid var(--font-primary-color-50);
+    width: max-content;
+  }
+
+  @include divider();
 }
