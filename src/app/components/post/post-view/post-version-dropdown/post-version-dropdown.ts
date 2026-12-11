@@ -3,6 +3,7 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 import type { PostInterface } from '../../../../interfaces/post';
 
 import { LocalDatePipe } from '../../../../pipes/local-date-pipe';
+import { TranslatePipe } from '../../../../i18n/translate-pipe';
 
 import { ClickOutsideDirective } from '../../../../directives/click-outside.directive';
 import { EscapeCloseDirective } from '../../../../directives/escape-close.directive';
@@ -14,14 +15,14 @@ import { SvgIconsService } from '../../../../services/svg.icons.service';
 
 @Component({
   selector: 'app-post-version-dropdown',
-  imports: [LocalDatePipe, ClickOutsideDirective, EscapeCloseDirective, AutoFocusDirective, RovingFocusDirective],
+  imports: [LocalDatePipe, ClickOutsideDirective, EscapeCloseDirective, AutoFocusDirective, RovingFocusDirective, TranslatePipe],
   templateUrl: './post-version-dropdown.html',
   styleUrl: './post-version-dropdown.scss',
 })
 export class PostVersionDropdown {
   @Input() post: PostInterface | null = null;
 
-  @Output() versionSelected = new EventEmitter<number>();
+  @Output() readonly versionSelected = new EventEmitter<number>();
 
   public showDropdownValues = false;
   public showDropdownAnimation = false;
@@ -85,6 +86,5 @@ export class PostVersionDropdown {
    */
   public selectPostVersion(value: number): void {
     this.versionSelected.emit(value);
-    this.showDropdownAnimation = false;
   }
 }

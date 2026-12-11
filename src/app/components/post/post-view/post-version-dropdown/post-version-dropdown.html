@@ -1,6 +1,9 @@
+@let translatePath = 'PostVersionDropdown' + '.';
+@let translatePathAriaLabel = translatePath + 'ariaLabel' + '.';
+
 @if (post) {
   <div
-    class="version-dropdown"
+    class="post-version-dropdown"
     appClickOutsideDirective
     [clickOutsideEnabled]="showDropdownValues"
     (clickOutside)="togglePostVersionDropdown()"
@@ -8,37 +11,56 @@
     [appEscapeCloseEnabled]="showDropdownValues"
     (escapePressed)="togglePostVersionDropdown()"
     appRovingFocusDirective
-    role="listbox"
   >
     <button
       class="version-display"
       [class.active]="postVersionsValues.length > 1"
       (click)="togglePostVersionDropdown()"
+      [attr.aria-label]="translatePathAriaLabel + 'versionDisplay' | translate"
+      [attr.aria-haspopup]="'listbox'"
+      [attr.aria-expanded]="showDropdownValues"
+      [attr.aria-controls]="'post-version-dropdown-values'"
+      [attr.aria-disabled]="postVersionsValues.length <= 1"
     >
       <span
         class="history-icon"
         [class.active]="postVersionsValues.length > 1"
         [class.open]="showDropdownValues"
         [innerHTML]="svgIconsService.returnIcon('history')"
+        aria-hidden="true"
       ></span>
 
-      <time class="updated-at-desktop">{{ post.updated_at | localDate }}</time>
+      <time
+        class="updated-at-desktop"
+        [dateTime]="post.updated_at | localDate: 'date'"
+        >{{ post.updated_at | localDate }}</time
+      >
 
-      <div class="updated-at-mobile-wrapper">
-        <time class="updated-at-mobile-date">{{ post.updated_at | localDate: 'date' }}</time>
-        <time class="updated-at-mobile-time">{{ post.updated_at | localDate: 'time' }}</time>
-      </div>
+      <span class="updated-at-mobile-wrapper">
+        <time
+          class="updated-at-mobile-date"
+          [dateTime]="post.updated_at | localDate: 'date'"
+          >{{ post.updated_at | localDate: 'date' }}</time
+        >
+        <time
+          class="updated-at-mobile-time"
+          [dateTime]="post.updated_at | localDate: 'time'"
+          >{{ post.updated_at | localDate: 'time' }}</time
+        >
+      </span>
 
       <span
         class="chevron-icon"
         [class.active]="postVersionsValues.length > 1"
         [class.open]="showDropdownValues"
         [innerHTML]="svgIconsService.returnIcon('chevron')"
+        aria-hidden="true"
       ></span>
     </button>
 
     @if (showDropdownValues) {
       <div
+        id="post-version-dropdown-values"
         class="values"
         [class.active]="showDropdownValues"
         [class.animated-in]="showDropdownAnimation"

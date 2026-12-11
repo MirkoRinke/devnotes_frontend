@@ -9,7 +9,7 @@
   position: relative;
 }
 
-.version-dropdown {
+.post-version-dropdown {
   .version-display {
     @include button-preset();
     @include display-flex($align: center, $gap: px-to-rem(12));
@@ -72,7 +72,6 @@
     @include custom-scrollbar();
 
     .value {
-      @include font-settings($font-size: 16, $color: var(--font-primary-color-100));
       padding-left: px-to-rem(30);
 
       @media (max-width: var.$breakpoint-sm) {
