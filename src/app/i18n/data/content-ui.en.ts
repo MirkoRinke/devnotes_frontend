@@ -426,6 +426,11 @@ export const CONTENT_UI_EN: ContentUI = {
     syntax: 'Syntax',
     ariaLabel: {},
   },
+  PostVersionDropdown: {
+    ariaLabel: {
+      versionDisplay: 'Show version history',
+    },
+  },
 
   /* Page section */
   Network: {

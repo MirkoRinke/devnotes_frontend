@@ -50,6 +50,7 @@ import { FavoritesMessagesInterface } from './pages/favorites.interface';
 import { GoodbyeMessagesInterface } from './pages/goodbye.interface';
 import { MyAreaMessagesInterface } from './pages/my-area.interface';
 import { PostContainerMessagesInterface } from './pages/post-container.interface';
+import { PostVersionDropdownMessagesInterface } from './components/post-version-dropdown';
 
 export interface Content extends ContentUI, LegalContent, Notifications {}
 
@@ -91,6 +92,7 @@ export interface ContentUI extends Pages {
   ContentUserBadge: ContentUserBadgeMessagesInterface;
   ContentUserMenu: ContentUserMenuMessagesInterface;
   PostForm: PostFormMessagesInterface;
+  PostVersionDropdown: PostVersionDropdownMessagesInterface;
 }
 
 export interface Pages {
