@@ -2,38 +2,41 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 
 import type { PostResourceModalInterface, PostResourceType } from '../../../../interfaces/post-resource-modal';
 
+import { TranslatePipe } from '../../../../i18n/translate-pipe';
+
 import { ApiService } from '../../../../services/api.service';
 import { AuthService } from '../../../../services/auth.service';
 import { LocalConsentService } from '../../../../services/local-consent.service';
 import { SvgIconsService } from '../../../../services/svg.icons.service';
 
+import { ClickOutsideDirective } from '../../../../directives/click-outside.directive';
+import { EscapeCloseDirective } from '../../../../directives/escape-close.directive';
+import { AutoFocusDirective } from '../../../../directives/auto-focus.directive';
+import { RovingFocusDirective } from '../../../../directives/roving-focus.directive';
+
 import { ApiEndpointEnums } from '../../../../enums/api-endpoint';
 @Component({
   selector: 'app-post-resource-modal',
-  imports: [],
+  imports: [ClickOutsideDirective, EscapeCloseDirective, AutoFocusDirective, RovingFocusDirective, TranslatePipe],
   templateUrl: './post-resource-modal.html',
   styleUrl: './post-resource-modal.scss',
 })
 export class PostResourceModal {
   @Input() modalData!: PostResourceModalInterface;
-  @Output() closeModal = new EventEmitter<void>();
 
-  @Output() externalContentEnabled = new EventEmitter<PostResourceType>();
+  @Output() readonly closeModal = new EventEmitter<void>();
+  @Output() readonly externalContentEnabled = new EventEmitter<PostResourceType>();
 
-  isProcessing = false;
+  private isProcessing = false;
 
   constructor(
-    public svgIconsService: SvgIconsService,
-    private apiService: ApiService,
-    private authService: AuthService,
-    private localConsentService: LocalConsentService,
+    public readonly svgIconsService: SvgIconsService,
+    private readonly apiService: ApiService,
+    private readonly authService: AuthService,
+    private readonly localConsentService: LocalConsentService,
   ) {}
 
-  onClose() {
-    this.closeModal.emit();
-  }
-
-  enableExternalContent(type: PostResourceType, hours: number) {
+  public enableExternalContent(type: PostResourceType, hours: number): void {
     if (!this.authService.isLoggedIn()) {
       this.handleGuestConsent(type, hours);
       return;
@@ -50,7 +53,7 @@ export class PostResourceModal {
 
     const url = `${ApiEndpointEnums.USER_PROFILES}${this.authService.getCurrentUserId()}${ApiEndpointEnums.ENABLE_TEMPORARY_EXTERNALS_SUFFIX}`;
 
-    let data = {
+    const data = {
       type: type,
       hours: hours,
     };
@@ -67,13 +70,20 @@ export class PostResourceModal {
   }
 
   /**
+   * Closes the modal by emitting the closeModal event.
+   */
+  public onClose(): void {
+    this.closeModal.emit();
+  }
+
+  /**
    * Handles the consent for guest users by saving their preference in local storage and emitting an event to enable external content.
    *
    * @param type
    * @param hours
    * @returns
    */
-  handleGuestConsent(type: PostResourceType, hours: number) {
+  private handleGuestConsent(type: PostResourceType, hours: number): void {
     if (type === null) return;
     const capitalizedType = type.charAt(0).toUpperCase() + type.slice(1);
     const localStorageName = `X-Show-External-${capitalizedType}`;
@@ -92,7 +102,7 @@ export class PostResourceModal {
    *
    * @returns
    */
-  isOwner(): boolean {
+  public isOwner(): boolean {
     return this.authService.getCurrentUserId() === this.modalData.postOwnerId;
   }
 }

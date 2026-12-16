@@ -1,46 +1,81 @@
+@let translatePath = 'PostResourceModal' + '.';
+@let translatePathAriaLabel = translatePath + 'ariaLabel' + '.';
+
 <div
   class="post-resource-modal"
-  (click)="$event.stopPropagation()"
+  role="dialog"
+  aria-modal="true"
+  appClickOutsideDirective
+  [clickOutsideEnabled]="true"
+  (clickOutside)="onClose()"
+  appEscapeCloseDirective
+  [appEscapeCloseEnabled]="true"
+  (escapePressed)="onClose()"
+  appRovingFocusDirective
+  appAutoFocusDirective
 >
   <header class="header">
     <h3 class="title">{{ modalData.title }}</h3>
-    <span
-      class="icon"
-      [innerHTML]="svgIconsService.returnIcon('close')"
+
+    <button
+      class="close-button"
+      type="button"
       (click)="onClose()"
-    ></span>
+      [attr.aria-label]="translatePathAriaLabel + 'close' | translate"
+    >
+      <span
+        class="icon"
+        [innerHTML]="svgIconsService.returnIcon('close')"
+        aria-hidden="true"
+      ></span>
+    </button>
   </header>
 
   @if (modalData.resources && modalData.resources.length > 0) {
-    @for (resource of modalData.resources; track $index) {
-      <div class="resource">
-        <a
-          class="icon"
-          [innerHTML]="svgIconsService.returnIcon('external_link')"
-          [href]="resource"
-          target="_blank"
-          rel="noopener noreferrer"
-        ></a>
-        <p class="link">{{ resource }}</p>
-      </div>
-    }
-    <footer class="footer">
-      @if (!isOwner()) {
-        <button
-          class="remove_link"
-          (click)="enableExternalContent(modalData.type, 0)"
-          [innerHTML]="svgIconsService.returnIcon('remove_link')"
-        ></button>
+    <div
+      class="resource-container"
+      appAutoFocusDirective
+      [appAutoFocusTrap]="false"
+    >
+      @for (resource of modalData.resources; track $index) {
+        <div class="resource">
+          <a
+            class="icon"
+            appAutoFocusTarget
+            [innerHTML]="svgIconsService.returnIcon('external_link')"
+            [href]="resource"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="translatePathAriaLabel + 'externalLink' | translate: { url: resource }"
+          ></a>
+          <p class="link">{{ resource }}</p>
+        </div>
       }
-    </footer>
+      <footer class="footer">
+        @if (!isOwner()) {
+          <button
+            class="remove_link"
+            type="button"
+            (click)="enableExternalContent(modalData.type, 0)"
+            [innerHTML]="svgIconsService.returnIcon('remove_link')"
+            [attr.aria-label]="translatePathAriaLabel + 'removeLink' | translate"
+          ></button>
+        }
+      </footer>
+    </div>
   } @else if (modalData.previews && modalData.previews.length > 0) {
-    <div class="previews">
+    <div
+      class="previews"
+      appAutoFocusDirective
+      [appAutoFocusTrap]="false"
+    >
       <div class="preview-list">
         @for (preview of modalData.previews; track $index) {
           <div class="external-source-preview">
             <span
               class="icon"
               [innerHTML]="svgIconsService.returnIcon('external_link')"
+              aria-hidden="true"
             ></span>
             <p>{{ preview.domain }}</p>
           </div>
@@ -48,32 +83,33 @@
       </div>
 
       <div class="load-external-content">
-        <p>Links zu externen Inhalten einblenden ?</p>
+        <p>{{ translatePath + 'loadExternalContent' | translate }}</p>
 
         <div class="options">
           <button
             class="selected"
+            appAutoFocusTarget
             (click)="enableExternalContent(modalData.type, 1)"
           >
-            1h
+            {{ translatePath + 'oneHour' | translate }}
           </button>
           <button
             class="selected"
             (click)="enableExternalContent(modalData.type, 12)"
           >
-            12h
+            {{ translatePath + 'twelveHours' | translate }}
           </button>
           <button
             class="selected"
             (click)="enableExternalContent(modalData.type, 24)"
           >
-            24h
+            {{ translatePath + 'twentyFourHours' | translate }}
           </button>
           <button
             class="selected"
             (click)="onClose()"
           >
-            Nein
+            {{ translatePath + 'no' | translate }}
           </button>
         </div>
       </div>
