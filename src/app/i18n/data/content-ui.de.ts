@@ -437,6 +437,18 @@ export const CONTENT_UI_DE: ContentUI = {
     delete: 'Löschen',
     ariaLabel: {},
   },
+  PostResourceModal: {
+    loadExternalContent: 'Links zu externen Inhalten einblenden ?',
+    oneHour: '1 Stunde',
+    twelveHours: '12 Stunden',
+    twentyFourHours: '24 Stunden',
+    no: 'Nein',
+    ariaLabel: {
+      close: 'Fenster schließen',
+      externalLink: 'Externen Link öffnen: {url} (öffnet in neuem Tab)',
+      removeLink: 'Verlinkung zu externen Inhalten entfernen',
+    },
+  },
 
   /* Page section */
 

@@ -42,6 +42,7 @@ import { MvpPillMessagesInterface } from './components/mvp-pill.interface';
 import { ContentUserBadgeMessagesInterface } from './components/content-user-badge';
 import { ContentUserMenuMessagesInterface } from './components/content-user-menu.interface';
 import { PostFormMessagesInterface } from './components/post-form';
+import { PostResourceModalMessagesInterface } from './components/post-resource-modal';
 
 import { NetworkMessagesInterface } from './pages/network.interface';
 import { CommunityMessagesInterface } from './pages/community.interface';
@@ -95,6 +96,7 @@ export interface ContentUI extends Pages {
   PostForm: PostFormMessagesInterface;
   PostVersionDropdown: PostVersionDropdownMessagesInterface;
   PostSettingsDropdown: PostSettingsDropdownMessagesInterface;
+  PostResourceModal: PostResourceModalMessagesInterface;
 }
 
 export interface Pages {
