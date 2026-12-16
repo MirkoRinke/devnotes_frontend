@@ -128,7 +128,6 @@
       class="overlay"
       [class.open]="isPostResourceModalAnimating"
       [class.closed]="!isPostResourceModalAnimating"
-      (click)="closeResourceModal()"
       (animationend)="onAnimationEnd($event)"
       [modalData]="currentPostModal"
       (closeModal)="closeResourceModal()"
