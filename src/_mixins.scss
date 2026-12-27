@@ -120,7 +120,7 @@
   }
 }
 
-@mixin position($position, $top: null, $bottom: null, $left: null, $right: null) {
+@mixin position($position, $top: null, $bottom: null, $left: null, $right: null, $transform: null) {
   position: $position;
 
   @if $top != null {
@@ -134,6 +134,9 @@
   }
   @if $right != null {
     right: convert-to-rem-if-needed($right);
+  }
+  @if $transform != null {
+    transform: $transform;
   }
 }
 
