@@ -4,12 +4,14 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import * as Prism from 'prismjs';
 import { PrismLanguagePipe } from '../../../pipes/prism-language-pipe';
 
+import { TranslatePipe } from '../../../i18n/translate-pipe';
+
 import { SvgIconsService } from '../../../services/svg.icons.service';
 import { getCssVariableValue } from '../../../utils/css-helper';
 
 @Component({
   selector: 'app-post-code',
-  imports: [PrismLanguagePipe, ReactiveFormsModule],
+  imports: [PrismLanguagePipe, ReactiveFormsModule, TranslatePipe],
   templateUrl: './post-code.html',
   styleUrl: './post-code.scss',
 })
@@ -19,30 +21,31 @@ export class PostCode implements OnChanges {
   @Input() language: string | null = null;
   @Input() code: string | null = null;
 
-  isViewMode = true;
-  isFirstLoad = true;
+  public isViewMode = true;
+  private isFirstLoad = true;
+  private returnFocusToCodeView = false;
 
-  isCopied = false;
-  copiedFailed = false;
+  public isCopied = false;
+  public copiedFailed = false;
 
-  isExpanded: boolean = false;
+  public isExpanded: boolean = false;
 
-  codeElement: ElementRef | null = null;
-  codeTextarea: ElementRef | null = null;
+  private codeElement: ElementRef | null = null;
+  private codeTextarea: ElementRef | null = null;
 
-  maxHeight: number | null = null;
-  minHeight: number = 0;
+  private maxHeight: number | null = null;
+  private minHeight: number = 0;
 
-  @Output() viewModeChange = new EventEmitter<boolean>();
+  @Output() readonly viewModeChange = new EventEmitter<void>();
 
-  constructor(public svgIconsService: SvgIconsService) {}
+  constructor(public readonly svgIconsService: SvgIconsService) {}
 
   /**
    * Detect changes in code or language and re-highlight if necessary
    *
    * @param changes
    */
-  ngOnChanges(changes: SimpleChanges) {
+  ngOnChanges(changes: SimpleChanges): void {
     if ((changes['code'] && !changes['code'].firstChange) || (changes['language'] && !changes['language'].firstChange)) {
       queueMicrotask(() => {
         this.highlight();
@@ -53,7 +56,7 @@ export class PostCode implements OnChanges {
   /**
    * Highlight code using Prism.js
    */
-  private highlight() {
+  private highlight(): void {
     if (this.codeElement?.nativeElement && this.code) {
       this.codeElement.nativeElement.textContent = this.code || '';
       Prism.highlightElement(this.codeElement.nativeElement);
@@ -73,6 +76,10 @@ export class PostCode implements OnChanges {
         if (this.control && this.isFirstLoad) {
           this.viewModeChange.emit();
           this.isFirstLoad = false;
+        }
+        if (this.returnFocusToCodeView) {
+          this.returnFocusToCodeView = false;
+          (content.nativeElement.closest('pre') as HTMLElement | null)?.focus({ preventScroll: true });
         }
         this.highlight();
       });
@@ -124,7 +131,7 @@ export class PostCode implements OnChanges {
   /**
    * Copy to the clipboard and show feedback on success or failure
    */
-  copyToClipboard(copy: string | null = '') {
+  public copyToClipboard(copy: string | null = ''): void {
     navigator.clipboard
       .writeText(copy || '')
       .then(() => {
@@ -140,7 +147,7 @@ export class PostCode implements OnChanges {
   /**
    * Toggle the expanded state of the code block
    */
-  toggleExpanded() {
+  public toggleExpanded(): void {
     this.isExpanded = !this.isExpanded;
     this.adjustHeight();
   }
@@ -150,8 +157,16 @@ export class PostCode implements OnChanges {
    *
    * @param mode
    */
-  public setViewMode(mode: boolean) {
+  public setViewMode(mode: boolean): void {
     this.isViewMode = mode;
     this.viewModeChange.emit();
+  }
+
+  /**
+   * Cancels editing (triggered by Escape) and returns focus to the code view, since switching back to view mode destroys the textarea and would otherwise lose focus.
+   */
+  public cancelEdit(): void {
+    this.returnFocusToCodeView = true;
+    this.setViewMode(true);
   }
 }

@@ -5,8 +5,8 @@
 :host {
   --codeTextarea-max-height: #{px-to-rem(300)};
   --codeTextarea-min-height: #{px-to-rem(100)};
-  --description-padding-top: #{px-to-rem(10)};
-  --description-padding-right: #{px-to-rem(5)};
+  --codeTextarea-padding-top: #{px-to-rem(10)};
+  --codeTextarea-padding-right: #{px-to-rem(5)};
 
   &:has(.expanded) {
     --codeTextarea-max-height: none;
@@ -22,7 +22,7 @@
     box-shadow var.$transition-duration-medium ease-in-out,
     border-color var.$transition-duration-medium ease-in-out;
 
-  @include focus-highlight-style($focus-highlight-class: '.code-textarea');
+  @include focus-highlight-style($focus-highlight-class: '.code-view');
 
   .code-header {
     @include display-flex($align: center, $justify: flex-end, $gap: px-to-rem(10));
@@ -39,6 +39,10 @@
     .copy-button {
       @include copy-button();
     }
+
+    .copy-status {
+      @include sr-only();
+    }
   }
 
   .code-view {
@@ -51,7 +55,7 @@
     margin: 0;
     padding: 0;
 
-    padding-top: var(--description-padding-top);
+    padding-top: var(--codeTextarea-padding-top);
     padding-right: var(--codeTextarea-padding-right);
 
     max-height: var(--codeTextarea-max-height);

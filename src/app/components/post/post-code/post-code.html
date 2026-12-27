@@ -1,3 +1,6 @@
+@let translatePath = 'CodeContainer' + '.';
+@let translatePathAriaLabel = translatePath + 'ariaLabel' + '.';
+
 <div
   class="code-container"
   [class.expanded]="isExpanded"
@@ -8,28 +11,45 @@
   >
     <button
       class="copy-button"
+      type="button"
       [class.copied]="isCopied"
       [class.copy-failed]="copiedFailed"
       (mousedown)="copyToClipboard(code); $event.preventDefault()"
+      (click)="$event.stopPropagation(); $event.detail === 0 && copyToClipboard(code)"
       [innerHTML]="svgIconsService.returnIcon('copy')"
+      [attr.aria-label]="translatePathAriaLabel + 'copy' | translate"
     ></button>
     <button
       class="expand-collapse-button"
+      type="button"
       (mousedown)="toggleExpanded(); $event.preventDefault()"
+      (click)="$event.stopPropagation(); $event.detail === 0 && toggleExpanded()"
       [innerHTML]="svgIconsService.returnIcon(isExpanded ? 'collapse' : 'expand', 'expand-collapse')"
+      [attr.aria-label]="translatePathAriaLabel + (isExpanded ? 'collapse' : 'expand') | translate"
+      [attr.aria-expanded]="isExpanded"
     ></button>
+    <span
+      class="copy-status sr-only"
+      aria-live="polite"
+      >{{ isCopied ? (translatePathAriaLabel + 'copySuccess' | translate) : copiedFailed ? (translatePathAriaLabel + 'copyError' | translate) : '' }}</span
+    >
   </div>
   @if (isViewMode) {
     <pre
       class="code-view"
       [class]="language | prismLanguage"
+      [attr.tabindex]="control ? 0 : null"
+      [attr.aria-label]="control ? (translatePathAriaLabel + 'editTrigger' | translate) : null"
       (click)="control ? setViewMode(false) : null"
-    ><code #codeElement [class]="language | prismLanguage" [class.empty]="!code">{{ code ? code : 'Code hier eingeben' }}</code></pre>
+      (keydown.enter)="control ? setViewMode(false) : null"
+    ><code #codeElement [class]="language | prismLanguage" [class.empty]="!code">{{ code ? code : translatePath + 'placeholder' | translate }}</code></pre>
   } @else if (control) {
     <textarea
       (blur)="setViewMode(true)"
+      (keydown.escape)="cancelEdit()"
       class="code-textarea code-view"
-      [placeholder]="'Code hier eingeben'"
+      [placeholder]="translatePath + 'placeholder' | translate"
+      [attr.aria-label]="translatePathAriaLabel + 'editCode' | translate"
       name="code-textarea"
       #codeTextarea
       (input)="adjustHeight()"
