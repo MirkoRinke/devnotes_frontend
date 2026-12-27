@@ -5,13 +5,14 @@
 :host {
   height: 100%;
   width: 100%;
-  position: relative;
 }
 
 .dropdown-component {
   @include display-flex($align: start, $justify: center, $direction: column);
   height: 100%;
   width: px-to-rem(220);
+
+  position: relative;
 
   :host(.column-direction) & {
     @media (max-width: var.$breakpoint-sm) {
