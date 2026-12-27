@@ -449,6 +449,29 @@ export const CONTENT_UI_DE: ContentUI = {
       removeLink: 'Verlinkung zu externen Inhalten entfernen',
     },
   },
+  CodeContainer: {
+    placeholder: 'Code hier eingeben',
+    ariaLabel: {
+      copy: 'In Zwischenablage kopieren',
+      expand: 'Code-Block erweitern',
+      collapse: 'Code-Block einklappen',
+      copySuccess: 'Code wurde in die Zwischenablage kopiert',
+      copyError: 'Kopieren in die Zwischenablage fehlgeschlagen',
+      editCode: 'Code bearbeiten',
+      editTrigger: 'Code bearbeiten (Eingabetaste drücken)',
+    },
+  },
+  PostDescription: {
+    placeholder: 'Beitragsbeschreibung hier eingeben',
+    ariaLabel: {
+      copy: 'In Zwischenablage kopieren',
+      expand: 'Beschreibung erweitern',
+      collapse: 'Beschreibung einklappen',
+      copySuccess: 'Beschreibung wurde in die Zwischenablage kopiert',
+      copyError: 'Kopieren in die Zwischenablage fehlgeschlagen',
+      editDescription: 'Beschreibung bearbeiten',
+    },
+  },
 
   /* Page section */
 

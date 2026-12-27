@@ -43,6 +43,8 @@ import { ContentUserBadgeMessagesInterface } from './components/content-user-bad
 import { ContentUserMenuMessagesInterface } from './components/content-user-menu.interface';
 import { PostFormMessagesInterface } from './components/post-form';
 import { PostResourceModalMessagesInterface } from './components/post-resource-modal';
+import { CodeContainerMessagesInterface } from './components/code-container.interface';
+import { PostDescriptionMessagesInterface } from './components/post-description.interface';
 
 import { NetworkMessagesInterface } from './pages/network.interface';
 import { CommunityMessagesInterface } from './pages/community.interface';
@@ -97,6 +99,8 @@ export interface ContentUI extends Pages {
   PostVersionDropdown: PostVersionDropdownMessagesInterface;
   PostSettingsDropdown: PostSettingsDropdownMessagesInterface;
   PostResourceModal: PostResourceModalMessagesInterface;
+  CodeContainer: CodeContainerMessagesInterface;
+  PostDescription: PostDescriptionMessagesInterface;
 }
 
 export interface Pages {

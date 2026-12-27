@@ -449,6 +449,29 @@ export const CONTENT_UI_EN: ContentUI = {
       removeLink: 'Remove link to external content',
     },
   },
+  CodeContainer: {
+    placeholder: 'Enter code here',
+    ariaLabel: {
+      copy: 'Copy to clipboard',
+      expand: 'Expand code block',
+      collapse: 'Collapse code block',
+      copySuccess: 'Code copied to clipboard',
+      copyError: 'Failed to copy to clipboard',
+      editCode: 'Edit code',
+      editTrigger: 'Edit code (press Enter)',
+    },
+  },
+  PostDescription: {
+    placeholder: 'Enter post description here',
+    ariaLabel: {
+      copy: 'Copy to clipboard',
+      expand: 'Expand description',
+      collapse: 'Collapse description',
+      copySuccess: 'Description copied to clipboard',
+      copyError: 'Failed to copy to clipboard',
+      editDescription: 'Edit description',
+    },
+  },
 
   /* Page section */
   Network: {
