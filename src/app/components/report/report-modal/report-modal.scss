@@ -5,12 +5,18 @@
 :host(.overlay) {
   @include display-flex($align: start, $justify: center);
   @include absolute-overlay($animation-style: fade);
-  padding-top: px-to-rem(100);
+
+  --modal-top: 20%;
+
+  @media (max-width: var.$breakpoint-sm) {
+    --modal-top: 10%;
+  }
 }
 
 .report-modal {
   @include display-flex($direction: column, $gap: px-to-rem(25));
   @include context-box($max-width: 50%, $width: 100%, $max-height: fit-content, $height: 100%);
+  @include position($position: absolute, $top: var(--modal-top), $left: 50%, $transform: translateX(-50%));
 
   @media (max-width: var.$breakpoint-md) {
     max-height: max-content;
