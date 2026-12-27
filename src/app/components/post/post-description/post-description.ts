@@ -1,12 +1,14 @@
 import { Component, Input, ViewChild, ElementRef } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
+import { TranslatePipe } from '../../../i18n/translate-pipe';
+
 import { SvgIconsService } from '../../../services/svg.icons.service';
 import { getCssVariableValue } from '../../../utils/css-helper';
 
 @Component({
   selector: 'app-post-description',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TranslatePipe],
   templateUrl: './post-description.html',
   styleUrl: './post-description.scss',
 })
@@ -16,17 +18,17 @@ export class PostDescription {
   @Input() description: string | null = null;
   @Input() control: FormControl | null = null;
 
-  isCopied = false;
-  copiedFailed = false;
+  public isCopied = false;
+  public copiedFailed = false;
 
-  isExpanded: boolean = false;
+  public isExpanded: boolean = false;
 
-  maxHeight: number | null = null;
-  minHeight: number = 0;
+  private maxHeight: number | null = null;
+  private minHeight: number = 0;
 
-  descriptionTextarea: ElementRef | null = null;
+  private descriptionTextarea: ElementRef | null = null;
 
-  constructor(public svgIconsService: SvgIconsService) {}
+  constructor(public readonly svgIconsService: SvgIconsService) {}
 
   /**
    * Sets the reference to the description textarea element and adjusts its height accordingly.
@@ -69,7 +71,7 @@ export class PostDescription {
   /**
    * Copy to the clipboard and show feedback on success or failure
    */
-  copyToClipboard(copy: string | null = '') {
+  public copyToClipboard(copy: string | null = ''): void {
     navigator.clipboard
       .writeText(copy || '')
       .then(() => {
@@ -85,7 +87,7 @@ export class PostDescription {
   /**
    * Toggle the expanded state of the description
    */
-  toggleExpanded() {
+  public toggleExpanded(): void {
     this.isExpanded = !this.isExpanded;
     this.adjustHeight();
   }
@@ -95,7 +97,7 @@ export class PostDescription {
    *
    * @param description
    */
-  trimDescription(description: string) {
+  public trimDescription(description: string): void {
     const trimmed = description.trim();
     if (this.control) {
       this.control.setValue(trimmed);

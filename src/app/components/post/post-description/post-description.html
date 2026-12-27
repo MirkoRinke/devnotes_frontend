@@ -1,3 +1,6 @@
+@let translatePath = 'PostDescription' + '.';
+@let translatePathAriaLabel = translatePath + 'ariaLabel' + '.';
+
 @if (control || description) {
   <div
     class="description-container"
@@ -6,16 +9,28 @@
     <div class="description-header">
       <button
         class="copy-button"
+        type="button"
         [class.copied]="isCopied"
         [class.copy-failed]="copiedFailed"
         (mousedown)="copyToClipboard(control ? control.value : description); $event.preventDefault()"
+        (click)="$event.stopPropagation(); $event.detail === 0 && copyToClipboard(control ? control.value : description)"
         [innerHTML]="svgIconsService.returnIcon('copy')"
+        [attr.aria-label]="translatePathAriaLabel + 'copy' | translate"
       ></button>
       <button
         class="expand-collapse-button"
+        type="button"
         (mousedown)="toggleExpanded(); $event.preventDefault()"
+        (click)="$event.stopPropagation(); $event.detail === 0 && toggleExpanded()"
         [innerHTML]="svgIconsService.returnIcon(isExpanded ? 'collapse' : 'expand', 'expand-collapse')"
+        [attr.aria-label]="translatePathAriaLabel + (isExpanded ? 'collapse' : 'expand') | translate"
+        [attr.aria-expanded]="isExpanded"
       ></button>
+      <span
+        class="copy-status sr-only"
+        aria-live="polite"
+        >{{ isCopied ? (translatePathAriaLabel + 'copySuccess' | translate) : copiedFailed ? (translatePathAriaLabel + 'copyError' | translate) : '' }}</span
+      >
     </div>
 
     @if (isViewMode) {
@@ -26,7 +41,8 @@
         (input)="adjustHeight()"
         (blur)="trimDescription(control.value)"
         class="description-input"
-        [placeholder]="'Beitragsbeschreibung hier eingeben'"
+        [placeholder]="translatePath + 'placeholder' | translate"
+        [attr.aria-label]="translatePathAriaLabel + 'editDescription' | translate"
         name="description-input"
         type="text"
         [maxlength]="65535"

@@ -44,6 +44,10 @@
     .copy-button {
       @include copy-button();
     }
+
+    .copy-status {
+      @include sr-only();
+    }
   }
 
   .description {
@@ -77,8 +81,6 @@
     max-height: var(--description-max-height);
 
     @include font-settings($font-size: 16, $font-weight: 400, $color: var(--font-primary-color-100));
-
-    padding-right: var(--description-padding-right);
 
     background-color: transparent;
     outline: none;
