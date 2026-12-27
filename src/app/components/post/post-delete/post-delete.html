@@ -1,9 +1,12 @@
+@let translatePath = 'PostDelete' + '.';
+<!-- @let translatePathAriaLabel = translatePath + 'ariaLabel' + '.'; -->
+
 <div
   class="post-delete"
   (click)="$event.stopPropagation()"
 >
   <header class="header">
-    <h3 class="title">Beitrag löschen</h3>
+    <h3 class="title">{{ translatePath + 'title' | translate }}</h3>
     <button
       class="close-button"
       (click)="onClose()"
@@ -28,13 +31,13 @@
             [caret]="'center'"
           ></app-badge>
 
-          <p class="message">Möchten Sie diesen Beitrag wirklich löschen?</p>
+          <p class="message">{{ translatePath + 'message' | translate }}</p>
         </div>
       } @else {
         @if (initialTitle?.length === confirmationTitle?.length) {
-          <p class="message">Bitte den Titel zur Bestätigung eingeben.</p>
+          <p class="message">{{ translatePath + 'confirmationMessage' | translate }}</p>
         } @else {
-          <p class="message">Bitte die ersten {{ confirmationTitle?.length }} Zeichen vom Titel zur Bestätigung eingeben.</p>
+          <p class="message">{{ translatePath + 'confirmationMessageWithLength' | translate: { length: confirmationTitle?.length ?? '' } }}</p>
         }
 
         <div class="confirmation-section">
@@ -63,7 +66,7 @@
             type="text"
             name="confirmationInput"
             autocomplete="off"
-            placeholder="Bestätigungstext eingeben"
+            [placeholder]="translatePath + 'confirmationPlaceholder' | translate"
             (input)="onDeleteConfirmationInput($event)"
           />
         </div>
@@ -77,18 +80,18 @@
           type="button"
           (click)="onDeletePost(post)"
         >
-          ja
+          {{ translatePath + 'deleteButton' | translate }}
         </button>
         <button
           class="cancel-button"
           type="button"
           (click)="onClose()"
         >
-          Nein
+          {{ translatePath + 'cancelButton' | translate }}
         </button>
       </div>
     </div>
   } @else {
-    <p>Fehler: Beitrag konnte nicht gefunden werden.</p>
+    <p>{{ translatePath + 'errorMessage' | translate }}</p>
   }
 </div>

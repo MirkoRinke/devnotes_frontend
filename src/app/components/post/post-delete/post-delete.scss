@@ -3,49 +3,73 @@
 @use '../../../../mixins' as *;
 
 :host(.overlay) {
-  @include display-flex(center, center);
   @include absolute-overlay($animation-style: fade);
 }
 
+:host {
+  --modal-max-height: max-content;
+  --modal-height: max-content;
+
+  --modal-max-width: max-content;
+  --modal-width: max-content;
+
+  --modal-top: 20%;
+
+  @media (max-width: var.$breakpoint-lg) {
+    --modal-width: 80%;
+  }
+
+  @media (max-width: var.$breakpoint-md) {
+    --modal-width: 90%;
+  }
+
+  @media (max-width: var.$breakpoint-sm) {
+    --modal-top: 10%;
+  }
+}
+
 .post-delete {
-  @include display-flex($direction: column);
-  gap: px-to-rem(25);
+  @include display-flex($direction: column, $gap: px-to-rem(25));
+  @include position($position: absolute, $top: var(--modal-top), $left: 50%, $transform: translateX(-50%));
 
   background-color: var(--page-primary-color-100);
   border-radius: px-to-rem(15);
-  padding: px-to-rem(25) px-to-rem(50) px-to-rem(25) px-to-rem(50);
 
-  max-width: 50%;
-  min-width: 50%;
+  padding: px-to-rem(25) px-to-rem(50);
 
-  min-height: px-to-rem(300);
-  max-height: px-to-rem(400);
+  @media (max-width: var.$breakpoint-sm) {
+    padding: px-to-rem(10) px-to-rem(20);
+  }
+
+  max-width: var(--modal-max-width);
+  min-width: var(--modal-width);
+
+  max-height: var(--modal-max-height);
+  min-height: var(--modal-height);
 
   @include modal-header();
 
   .content {
-    @include display-flex(start, start, column);
-    gap: px-to-rem(25);
+    @include display-flex($align: start, $justify: start, $direction: column, $gap: px-to-rem(25));
     flex-grow: 1;
 
     .post-title {
-      @include font-settings(18, 500);
+      @include font-settings($font-size: 18, $font-weight: 500);
     }
 
     .confirmation-section {
-      @include display-flex(center, center, column);
-      gap: px-to-rem(5);
+      @include display-flex($align: center, $justify: center, $direction: column, $gap: px-to-rem(5));
       width: 100%;
 
       .message {
-        @include font-settings(16);
+        @include font-settings($font-size: 16);
       }
 
       .splitted-confirmation-title {
-        @include display-flex();
+        @include display-flex($align: center, $justify: start, $direction: row);
 
         .confirmation-char {
-          @include font-settings(16, 500);
+          @include font-settings($font-size: 16, $font-weight: 500);
           min-width: 1ch;
           position: relative;
 
@@ -88,15 +112,20 @@
   }
 
   .footer {
-    @include display-flex(center, center, column);
+    @include display-flex($align: center, $justify: center, $direction: column);
 
     .actions {
-      @include display-flex(center, center);
-      gap: px-to-rem(25);
+      @include display-flex($align: center, $justify: center, $gap: px-to-rem(25));
 
       .delete-button,
       .cancel-button {
-        @include button-default-style();
+        --button-width: #{px-to-rem(200)};
+
+        @media (max-width: var.$breakpoint-sm) {
+          --button-width: #{px-to-rem(100)};
+        }
+
+        @include button-default-style($width: var(--button-width));
       }
     }
   }

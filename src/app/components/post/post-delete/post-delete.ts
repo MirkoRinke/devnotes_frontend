@@ -3,6 +3,8 @@ import { Router } from '@angular/router';
 
 import { SvgIconsService } from '../../../services/svg.icons.service';
 
+import { TranslatePipe } from '../../../i18n/translate-pipe';
+
 import { ApiService } from '../../../services/api.service';
 import { AuthService } from '../../../services/auth.service';
 import { ApiErrorHandlingService } from '../../../services/api-error-handling.service';
@@ -23,7 +25,7 @@ import { Badge } from '../../badge/badge';
 
 @Component({
   selector: 'app-post-delete',
-  imports: [Badge],
+  imports: [Badge, TranslatePipe],
   templateUrl: './post-delete.html',
   styleUrl: './post-delete.scss',
 })
