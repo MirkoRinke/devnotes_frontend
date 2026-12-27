@@ -472,6 +472,17 @@ export const CONTENT_UI_EN: ContentUI = {
       editDescription: 'Edit description',
     },
   },
+  PostDelete: {
+    title: 'Delete Post',
+    message: 'Are you sure you want to delete this post?',
+    confirmationMessage: 'Please enter the title to confirm.',
+    confirmationMessageWithLength: 'Please enter the first {length} characters of the title to confirm.',
+    confirmationPlaceholder: 'Enter confirmation text',
+    deleteButton: 'Delete',
+    cancelButton: 'Cancel',
+    errorMessage: 'Error: Post could not be found.',
+    ariaLabel: {},
+  },
 
   /* Page section */
   Network: {

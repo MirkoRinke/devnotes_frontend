@@ -472,6 +472,17 @@ export const CONTENT_UI_DE: ContentUI = {
       editDescription: 'Beschreibung bearbeiten',
     },
   },
+  PostDelete: {
+    title: 'Beitrag löschen',
+    message: 'Möchten Sie diesen Beitrag wirklich löschen?',
+    confirmationMessage: 'Bitte den Titel zur Bestätigung eingeben.',
+    confirmationMessageWithLength: 'Bitte die ersten {length} Zeichen vom Titel zur Bestätigung eingeben.',
+    confirmationPlaceholder: 'Bestätigungstext eingeben',
+    deleteButton: 'Löschen',
+    cancelButton: 'Abbrechen',
+    errorMessage: 'Fehler: Beitrag konnte nicht gefunden werden.',
+    ariaLabel: {},
+  },
 
   /* Page section */
 

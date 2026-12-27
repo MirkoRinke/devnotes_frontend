@@ -45,6 +45,7 @@ import { PostFormMessagesInterface } from './components/post-form';
 import { PostResourceModalMessagesInterface } from './components/post-resource-modal';
 import { CodeContainerMessagesInterface } from './components/code-container.interface';
 import { PostDescriptionMessagesInterface } from './components/post-description.interface';
+import { PostDeleteMessagesInterface } from './components/post-delete.interface';
 
 import { NetworkMessagesInterface } from './pages/network.interface';
 import { CommunityMessagesInterface } from './pages/community.interface';
@@ -101,6 +102,7 @@ export interface ContentUI extends Pages {
   PostResourceModal: PostResourceModalMessagesInterface;
   CodeContainer: CodeContainerMessagesInterface;
   PostDescription: PostDescriptionMessagesInterface;
+  PostDelete: PostDeleteMessagesInterface;
 }
 
 export interface Pages {
