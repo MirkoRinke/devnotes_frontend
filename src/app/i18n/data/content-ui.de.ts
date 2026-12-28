@@ -478,10 +478,15 @@ export const CONTENT_UI_DE: ContentUI = {
     confirmationMessage: 'Bitte den Titel zur Bestätigung eingeben.',
     confirmationMessageWithLength: 'Bitte die ersten {length} Zeichen vom Titel zur Bestätigung eingeben.',
     confirmationPlaceholder: 'Bestätigungstext eingeben',
+    confirmationMatched: 'Bestätigungstext stimmt überein',
+    confirmationMismatch: 'Bestätigungstext stimmt noch nicht überein',
     deleteButton: 'Löschen',
     cancelButton: 'Abbrechen',
     errorMessage: 'Fehler: Beitrag konnte nicht gefunden werden.',
-    ariaLabel: {},
+    ariaLabel: {
+      close: 'Fenster schließen',
+      confirmationInput: 'Bestätigungstext eingeben, um den Löschvorgang zu bestätigen',
+    },
   },
 
   /* Page section */

@@ -478,10 +478,15 @@ export const CONTENT_UI_EN: ContentUI = {
     confirmationMessage: 'Please enter the title to confirm.',
     confirmationMessageWithLength: 'Please enter the first {length} characters of the title to confirm.',
     confirmationPlaceholder: 'Enter confirmation text',
+    confirmationMatched: 'Confirmation text matches',
+    confirmationMismatch: 'Confirmation text does not match yet',
     deleteButton: 'Delete',
     cancelButton: 'Cancel',
     errorMessage: 'Error: Post could not be found.',
-    ariaLabel: {},
+    ariaLabel: {
+      close: 'Close window',
+      confirmationInput: 'Enter confirmation text to confirm deletion',
+    },
   },
 
   /* Page section */
