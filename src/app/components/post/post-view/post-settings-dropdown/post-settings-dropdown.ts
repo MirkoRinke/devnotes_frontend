@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter } from '@angular/core';
+import { Component, Output, EventEmitter, ViewChild, ElementRef } from '@angular/core';
 
 import { SvgIconsService } from '../../../../services/svg.icons.service';
 import { RouterLink } from '@angular/router';
@@ -71,5 +71,11 @@ export class PostSettingsDropdown {
    */
   public closeSettingsDropdown(): void {
     this.isPostSettingsDropdownAnimating = false;
+  }
+
+  @ViewChild('triggerButton') private triggerButton?: ElementRef<HTMLButtonElement>;
+
+  public focusTrigger(): void {
+    this.triggerButton?.nativeElement.focus();
   }
 }
