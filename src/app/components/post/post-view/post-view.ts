@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, SimpleChanges, OnChanges } from '@angular/core';
+import { Component, Input, Output, ViewChild, ElementRef, EventEmitter, SimpleChanges, OnChanges } from '@angular/core';
 import { Router } from '@angular/router';
 
 import type { PostInterface } from '../../../interfaces/post';
@@ -25,6 +25,7 @@ import { PostDelete } from '../post-delete/post-delete';
 
 import type { PostParamsInterface } from '../../../interfaces/post-params';
 import { ContentUserBadge } from '../../content-user-badge/content-user-badge';
+
 @Component({
   selector: 'app-post-view',
   imports: [
@@ -177,6 +178,11 @@ export class PostView implements OnChanges {
   }
 
   /**
+   * Reference to the PostSettingsDropdown component
+   */
+  @ViewChild(PostSettingsDropdown) private postSettingsDropdown?: PostSettingsDropdown;
+
+  /**
    * Close delete confirmation modal
    */
   closeDeleteModal() {
@@ -201,6 +207,7 @@ export class PostView implements OnChanges {
 
       if (this.isDeleteModalOpen) {
         this.isDeleteModalOpen = false;
+        queueMicrotask(() => this.postSettingsDropdown?.focusTrigger());
       }
     }
   }
