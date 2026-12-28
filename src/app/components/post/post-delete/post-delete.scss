@@ -89,6 +89,10 @@
         }
       }
 
+      .confirmation-status {
+        @include sr-only();
+      }
+
       .confirmation-input {
         padding: px-to-rem(10) px-to-rem(15);
         margin-block: px-to-rem(10);

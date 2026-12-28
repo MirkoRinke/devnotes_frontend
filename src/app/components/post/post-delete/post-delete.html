@@ -1,15 +1,31 @@
 @let translatePath = 'PostDelete' + '.';
-<!-- @let translatePathAriaLabel = translatePath + 'ariaLabel' + '.'; -->
+@let translatePathAriaLabel = translatePath + 'ariaLabel' + '.';
 
 <div
   class="post-delete"
-  (click)="$event.stopPropagation()"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="post-delete-title"
+  appClickOutsideDirective
+  [clickOutsideEnabled]="true"
+  (clickOutside)="onClose()"
+  appEscapeCloseDirective
+  [appEscapeCloseEnabled]="true"
+  (escapePressed)="onClose()"
+  appAutoFocusDirective
 >
   <header class="header">
-    <h3 class="title">{{ translatePath + 'title' | translate }}</h3>
+    <h3
+      class="title"
+      id="post-delete-title"
+    >
+      {{ translatePath + 'title' | translate }}
+    </h3>
     <button
       class="close-button"
+      type="button"
       (click)="onClose()"
+      [attr.aria-label]="translatePathAriaLabel + 'close' | translate"
     >
       <span
         class="icon-container"
@@ -42,12 +58,16 @@
 
         <div class="confirmation-section">
           <app-badge
+            id="post-delete-confirmation-badge"
             class="badge"
             [messages]="messages['delete']"
             [caret]="'center'"
           ></app-badge>
 
-          <div class="splitted-confirmation-title">
+          <div
+            class="splitted-confirmation-title"
+            aria-hidden="true"
+          >
             @for (char of splittedConfirmationTitle; track $index) {
               <span
                 class="confirmation-char"
@@ -60,20 +80,30 @@
             }
           </div>
 
+          <span
+            class="confirmation-status sr-only"
+            aria-live="polite"
+            >{{ inputConfirmationValue ? (isDeleteConfirmed ? (translatePath + 'confirmationMatched' | translate) : (translatePath + 'confirmationMismatch' | translate)) : '' }}</span
+          >
+
           <input
             #confirmationInput
+            appAutoFocusTarget
             class="confirmation-input"
             type="text"
             name="confirmationInput"
             autocomplete="off"
             [placeholder]="translatePath + 'confirmationPlaceholder' | translate"
+            [attr.aria-label]="translatePathAriaLabel + 'confirmationInput' | translate"
+            [attr.aria-describedby]="messages['delete'].error || messages['delete'].info || messages['delete'].success ? 'post-delete-confirmation-badge' : null"
+            [attr.aria-invalid]="inputConfirmationValue ? !isDeleteConfirmed : null"
             (input)="onDeleteConfirmationInput($event)"
           />
         </div>
       }
     </div>
 
-    <div class="footer">
+    <footer class="footer">
       <div class="actions">
         <button
           class="delete-button"
@@ -90,7 +120,7 @@
           {{ translatePath + 'cancelButton' | translate }}
         </button>
       </div>
-    </div>
+    </footer>
   } @else {
     <p>{{ translatePath + 'errorMessage' | translate }}</p>
   }

@@ -23,9 +23,13 @@ import { PostDeleteMessagesInterface } from '../../../interfaces/post-delete';
 import { badgeMessagesInit } from '../../../interfaces/validation-messages';
 import { Badge } from '../../badge/badge';
 
+import { ClickOutsideDirective } from '../../../directives/click-outside.directive';
+import { EscapeCloseDirective } from '../../../directives/escape-close.directive';
+import { AutoFocusDirective } from '../../../directives/auto-focus.directive';
+
 @Component({
   selector: 'app-post-delete',
-  imports: [Badge, TranslatePipe],
+  imports: [Badge, TranslatePipe, ClickOutsideDirective, EscapeCloseDirective, AutoFocusDirective],
   templateUrl: './post-delete.html',
   styleUrl: './post-delete.scss',
 })
@@ -38,40 +42,40 @@ export class PostDelete implements OnDestroy {
 
   @Input() post: PostInterface | null = null;
 
-  @Output() closeModal = new EventEmitter<void>();
+  @Output() readonly closeModal = new EventEmitter<void>();
 
-  fastDeleteEnabled = false;
-  fastDeleteTimeLimitMinutes = 15;
-  fastDeleteMaxComments = 0;
+  public fastDeleteEnabled = false;
+  public fastDeleteTimeLimitMinutes = 15;
+  public fastDeleteMaxComments = 0;
 
-  isDeleteConfirmed = false;
-  initialTitle: string | null = null;
-  confirmationTitle: string | null = null;
-  confirmationTitleMaxLength = 20;
-  inputConfirmationValue: string | null = null;
+  public isDeleteConfirmed = false;
+  public initialTitle: string | null = null;
+  public confirmationTitle: string | null = null;
+  public confirmationTitleMaxLength = 20;
+  public inputConfirmationValue: string | null = null;
 
-  splittedConfirmationTitle: SplittedConfirmationTitleInterface[] = [];
+  public splittedConfirmationTitle: SplittedConfirmationTitleInterface[] = [];
 
-  messages: PostDeleteMessagesInterface = {
+  public messages: PostDeleteMessagesInterface = {
     delete: { ...badgeMessagesInit },
   };
 
   private msg = new BadgeMessageHandler<PostDeleteMessagesInterface>(this.messages, 'Post', inject(TranslationService), 3000);
 
   constructor(
-    public svgIconsService: SvgIconsService,
-    private apiService: ApiService,
-    private authService: AuthService,
-    private apiErrorHandlingService: ApiErrorHandlingService,
-    private router: Router,
+    public readonly svgIconsService: SvgIconsService,
+    private readonly apiService: ApiService,
+    private readonly authService: AuthService,
+    private readonly apiErrorHandlingService: ApiErrorHandlingService,
+    private readonly router: Router,
   ) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.checkFastDeletePossibility();
     this.createConfirmation();
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     this.msg.destroy();
   }
 
@@ -120,7 +124,7 @@ export class PostDelete implements OnDestroy {
    *
    * @param event
    */
-  onDeleteConfirmationInput(event: Event): void {
+  public onDeleteConfirmationInput(event: Event): void {
     const input = event.target as HTMLInputElement;
     this.inputConfirmationValue = input.value;
 
@@ -162,9 +166,9 @@ export class PostDelete implements OnDestroy {
    *
    * @param event The animation event triggered when the fade-in animation ends.
    */
-  @ViewChild('confirmationInput') confirmationInput!: ElementRef;
+  @ViewChild('confirmationInput') private confirmationInput!: ElementRef;
   @HostListener('animationend', ['$event'])
-  onHostAnimationEnd(event: AnimationEvent) {
+  public onHostAnimationEnd(event: AnimationEvent): void {
     if (event.animationName.endsWith('fade-in') && this.confirmationInput) {
       this.confirmationInput.nativeElement.focus();
     }
@@ -176,7 +180,7 @@ export class PostDelete implements OnDestroy {
    * @param post
    * @returns
    */
-  onDeletePost(post: PostInterface): void {
+  public onDeletePost(post: PostInterface): void {
     if (this.authService.getCurrentUserId() !== post.user_id) {
       this.msg.setMessage('delete', 'error', 'NO_PERMISSION');
       return;
